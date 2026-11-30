@@ -54,12 +54,15 @@
       font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
     }
 
-    button {
+    button, input, select {
       font-family: inherit;
+      color: inherit;
+    }
+
+    button {
       cursor: pointer;
       border: none;
       background: none;
-      color: inherit;
     }
 
     .container {
@@ -152,9 +155,6 @@
       border-radius: 12px;
       font-size: 0.84rem;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .cart-btn {
@@ -184,10 +184,10 @@
 
     /* Hero */
     .hero {
-      padding: 44px 0 36px;
+      padding: 40px 0 28px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
       align-items: center;
     }
 
@@ -200,40 +200,62 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      font-size: clamp(1.7rem, 3.4vw, 2.6rem);
       font-weight: 800;
       line-height: 1.3;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 22px;
+      font-size: 0.96rem;
     }
 
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hero-logo-preview {
-      width: 150px;
-      height: 150px;
+      width: 136px;
+      height: 136px;
       object-fit: cover;
-      border-radius: 20px;
+      border-radius: 18px;
       border: 1px solid var(--gold);
+    }
+
+    .store-perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .perk-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .perk-box strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 0.94rem;
     }
 
     /* Sections */
@@ -242,12 +264,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 28px 0 20px;
+      margin: 24px 0 18px;
       flex-wrap: wrap;
     }
 
     .section-top h2 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
     }
 
@@ -264,7 +286,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
-      padding-bottom: 64px;
+      padding-bottom: 60px;
     }
 
     .card {
@@ -280,10 +302,11 @@
 
     .card-img {
       width: 100%;
-      height: 175px;
+      height: 180px;
       object-fit: cover;
       border-radius: 16px;
       background: var(--surface-2);
+      cursor: pointer;
     }
 
     .temperament {
@@ -298,13 +321,13 @@
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
     .card-desc {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--muted);
     }
 
@@ -314,7 +337,7 @@
       justify-content: space-between;
       font-weight: 800;
       color: var(--gold);
-      font-size: 1.02rem;
+      font-size: 1rem;
       padding-top: 8px;
       border-top: 1px solid var(--border);
     }
@@ -328,18 +351,18 @@
     .btn-prop {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 10px 10px;
+      padding: 10px;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
     }
 
     .btn-brands {
       background: var(--green);
       color: #13110E;
-      padding: 10px 10px;
+      padding: 10px;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
     }
 
@@ -357,7 +380,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -371,8 +394,8 @@
 
     .modal-card {
       width: 100%;
-      max-width: 560px;
-      max-height: 86vh;
+      max-width: 600px;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -391,6 +414,33 @@
       background: var(--surface-2);
       font-size: 1.1rem;
       font-weight: 700;
+    }
+
+    .detail-full-img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .qty-input {
+      width: 72px;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-weight: 800;
     }
 
     .info-box {
@@ -428,6 +478,31 @@
       border-radius: 8px;
       background: var(--surface-2);
       font-weight: 800;
+    }
+
+    .checkout-fields {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.9rem;
+    }
+
+    .order-note {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      white-space: pre-line;
     }
 
     footer {
@@ -486,6 +561,21 @@
       </div>
     </section>
 
+    <section class="store-perks">
+      <div class="perk-box">
+        <strong id="perk1Title"></strong>
+        <span id="perk1Desc"></span>
+      </div>
+      <div class="perk-box">
+        <strong id="perk2Title"></strong>
+        <span id="perk2Desc"></span>
+      </div>
+      <div class="perk-box">
+        <strong id="perk3Title"></strong>
+        <span id="perk3Desc"></span>
+      </div>
+    </section>
+
     <!-- Main Spices View -->
     <section id="spicesView">
       <div class="section-top">
@@ -494,7 +584,7 @@
       <div class="grid" id="spicesGrid"></div>
     </section>
 
-    <!-- Brands View for Selected Spice (e.g., Garlic Powder) -->
+    <!-- Brands View for Selected Spice -->
     <section id="brandsView" style="display: none;">
       <div class="section-top">
         <h2 id="brandsHeading"></h2>
@@ -508,13 +598,22 @@
     <div class="container" id="footerText"></div>
   </footer>
 
-  <!-- Properties Modal -->
-  <div class="modal-bg" id="propsModal" onclick="closeOnBg(event, 'propsModal')">
+  <!-- Full Product Detail Modal (Big Image + Quantity + Add to Cart + Properties) -->
+  <div class="modal-bg" id="productModal" onclick="closeOnBg(event, 'productModal')">
     <div class="modal-card">
-      <button class="close-x" onclick="closeModal('propsModal')">×</button>
+      <button class="close-x" onclick="closeModal('productModal')">×</button>
+      <img id="mImg" src="" alt="" class="detail-full-img" />
       <span class="temperament" id="mTemp"></span>
       <h3 id="mTitle" style="font-size: 1.35rem; margin-bottom: 6px;"></h3>
-      <div id="mPrice" style="color: var(--gold); font-weight: 800;"></div>
+      <div id="mPrice" style="color: var(--gold); font-weight: 800; font-size: 1.05rem;"></div>
+
+      <div class="qty-selector">
+        <span id="qtyLabel" style="font-weight: 700;"></span>
+        <button class="qty-btn" onclick="stepDetailQty(-1)">-</button>
+        <input type="number" id="detailQtyInput" class="qty-input" value="1" min="1" max="99" />
+        <button class="qty-btn" onclick="stepDetailQty(1)">+</button>
+        <button class="btn-add" style="width: auto; flex: 1;" onclick="addFromDetailModal()" id="modalAddBtn"></button>
+      </div>
 
       <div class="info-box">
         <h4 id="lblBenefits"></h4>
@@ -537,10 +636,23 @@
       <button class="close-x" onclick="closeModal('cartModal')">×</button>
       <h3 id="cartModalTitle" style="font-size: 1.3rem; margin-bottom: 14px;"></h3>
       <div id="cartItemsList"></div>
+
+      <div class="checkout-fields">
+        <input type="text" id="customerName" class="field-input" />
+        <input type="text" id="customerAddress" class="field-input" />
+        <select id="deliveryMethod" class="field-select">
+          <option value="shipping" id="optShipping"></option>
+          <option value="pickup" id="optPickup"></option>
+        </select>
+      </div>
+
       <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; margin-top: 16px;">
         <span id="totalText"></span>
         <span id="cartTotal" style="color: var(--gold);">0.00 €</span>
       </div>
+
+      <button class="btn-brands" style="width: 100%; margin-top: 14px;" onclick="prepareOrderSummary()" id="confirmOrderBtn"></button>
+      <div class="order-note" id="orderSummaryBox" style="display: none;"></div>
     </div>
   </div>
 
@@ -550,13 +662,20 @@
         dir: 'rtl',
         kicker: 'ادویه‌های طبیعی · هامبورگ · فرانکفورت · مونیخ',
         heroTitle: 'فروشگاه مدرن HABIB MARKET با معرفی خواص، طبع و برندها',
-        heroDesc: 'روی هر ادویه بزنید تا هم خواص و طبع آن را ببینید و هم وارد بخش برندهای مختلف آن شوید و مستقیم به سبد خرید اضافه کنید.',
+        heroDesc: 'روی عکس یا دکمه هر محصول بزنید تا عکس کامل آن را ببینید، تعداد دلخواه را انتخاب کنید و به سبد خرید اضافه کنید.',
         heroBrandCaption: 'هویت بصری HABIB MARKET',
+        perk1Title: 'ارسال و هماهنگی منطقه‌ای',
+        perk1Desc: 'پشتیبانی از سفارش آنلاین و هماهنگی با هامبورگ، فرانکفورت و مونیخ',
+        perk2Title: 'خواص، طبع و برندها',
+        perk2Desc: 'نمایش طبع سنتی، خواص و مقایسه برندهای موجود هر محصول',
+        perk3Title: 'حریم خصوصی و اطلاعات سفارش',
+        perk3Desc: 'دریافت فقط اطلاعات لازم برای ارسال سفارش طبق استانداردهای حریم خصوصی',
         spicesHeading: 'ادویه‌های منتخب',
         backBtn: '← بازگشت به لیست ادویه‌ها',
-        propBtn: 'خواص و طبع',
+        propBtn: 'نمایش و خواص',
         brandsBtn: 'برندها و خرید',
         addToCart: 'افزودن به سبد خرید',
+        qtyLabel: 'تعداد:',
         cartLabel: 'سبد خرید',
         cartModalTitle: 'سبد خرید شما',
         emptyCart: 'سبد خرید خالی است.',
@@ -566,19 +685,33 @@
         lblUsage: 'روش مصرف',
         themeDark: 'تم تیره',
         themeLight: 'تم روشن',
-        footer: 'HABIB MARKET · نمونه نمایشی فروشگاه ادویه و محصولات طبیعی'
+        namePlaceholder: 'نام و نام خانوادگی مشتری',
+        addrPlaceholder: 'آدرس تحویل در آلمان (خیابان، پلاک، کدپستی، شهر)',
+        optShipping: 'ارسال پستی به آدرس مشتری',
+        optPickup: 'تحویل حضوری / هماهنگی انبار',
+        confirmOrderBtn: 'ثبت پیش‌فاکتور سفارش برای تیم و انبار',
+        needCartAlert: 'ابتدا حداقل یک محصول به سبد خرید اضافه کنید.',
+        summaryHeader: 'خلاصه سفارش آماده تحویل به بخش فروش و انبار:',
+        footer: 'HABIB MARKET · Impressum & Datenschutz · نمونه نمایشی فروشگاه ادویه'
       },
       de: {
         dir: 'ltr',
         kicker: 'NATÜRLICHE GEWÜRZE · HAMBURG · FRANKFURT · MÜNCHEN',
         heroTitle: 'HABIB MARKET mit Wirkung, Temperament und Markenauswahl',
-        heroDesc: 'Klicken Sie auf ein Gewürz für Wirkung & Eigenschaft oder öffnen Sie die Markenansicht, um direkt in den Warenkorb zu legen.',
+        heroDesc: 'Klicken Sie auf ein Bild oder Produkt, um die Vollansicht zu öffnen, die Menge zu wählen und in den Warenkorb zu legen.',
         heroBrandCaption: 'HABIB MARKET Markenidentität',
+        perk1Title: 'Lieferung & Logistik',
+        perk1Desc: 'Ausgelegt auf Versand und Koordination zwischen Hamburg, Frankfurt & München',
+        perk2Title: 'Wirkung, Art & Marken',
+        perk2Desc: 'Übersicht zu Eigenschaft, Verwendung und verschiedenen Marken',
+        perk3Title: 'Datenschutz & Bestelldaten',
+        perk3Desc: 'Nur erforderliche Versand- und Kontaktdaten im Sinne der DSGVO',
         spicesHeading: 'Ausgewählte Gewürze',
         backBtn: '← Zurück zu den Gewürzen',
-        propBtn: 'Wirkung & Art',
+        propBtn: 'Ansicht & Wirkung',
         brandsBtn: 'Marken & Kauf',
         addToCart: 'In den Warenkorb',
+        qtyLabel: 'Menge:',
         cartLabel: 'Warenkorb',
         cartModalTitle: 'Ihr Warenkorb',
         emptyCart: 'Ihr Warenkorb ist leer.',
@@ -588,19 +721,33 @@
         lblUsage: 'Verwendung',
         themeDark: 'Dunkel',
         themeLight: 'Hell',
-        footer: 'HABIB MARKET · Demo-Shop für Gewürze & Naturprodukte'
+        namePlaceholder: 'Vor- und Nachname',
+        addrPlaceholder: 'Lieferadresse (Straße, Hausnummer, PLZ, Ort)',
+        optShipping: 'Paketversand an Lieferadresse',
+        optPickup: 'Abholung / Lagerkoordination',
+        confirmOrderBtn: 'Bestellübersicht für Team & Lager erstellen',
+        needCartAlert: 'Bitte legen Sie zuerst mindestens einen Artikel in den Warenkorb.',
+        summaryHeader: 'Bestellübersicht für Verkauf & Lager:',
+        footer: 'HABIB MARKET · Impressum & Datenschutz · Shop-Prototyp'
       },
       en: {
         dir: 'ltr',
         kicker: 'NATURAL SPICES · HAMBURG · FRANKFURT · MÜNCHEN',
         heroTitle: 'HABIB MARKET with Benefits, Temperament & Brand Variants',
-        heroDesc: 'Click any spice to check its properties and nature, or open brand variants to add directly to the shopping cart.',
+        heroDesc: 'Click any product image or card to view the full photo, select quantity, and add to your shopping cart.',
         heroBrandCaption: 'HABIB MARKET Brand Identity',
+        perk1Title: 'Fulfillment & Hubs',
+        perk1Desc: 'Structured for delivery and coordination across Hamburg, Frankfurt & Munich',
+        perk2Title: 'Benefits, Nature & Brands',
+        perk2Desc: 'Clear properties, traditional nature, and available brand variants',
+        perk3Title: 'Privacy & Order Info',
+        perk3Desc: 'Collects only essential delivery details in line with privacy standards',
         spicesHeading: 'Featured Spices',
         backBtn: '← Back to Spices',
-        propBtn: 'Properties',
+        propBtn: 'View & Benefits',
         brandsBtn: 'Brands & Buy',
         addToCart: 'Add to Cart',
+        qtyLabel: 'Quantity:',
         cartLabel: 'Cart',
         cartModalTitle: 'Your Shopping Cart',
         emptyCart: 'Your cart is empty.',
@@ -610,14 +757,21 @@
         lblUsage: 'Suggested Use',
         themeDark: 'Dark',
         themeLight: 'Light',
-        footer: 'HABIB MARKET · Spice & Natural Storefront Prototype'
+        namePlaceholder: 'Customer full name',
+        addrPlaceholder: 'Delivery address (street, number, postal code, city)',
+        optShipping: 'Parcel delivery to address',
+        optPickup: 'Store / warehouse pickup',
+        confirmOrderBtn: 'Generate Order Summary for Staff & Stock',
+        needCartAlert: 'Please add at least one item to the cart first.',
+        summaryHeader: 'Order summary for sales & warehouse team:',
+        footer: 'HABIB MARKET · Impressum & Datenschutz · Spice Storefront Prototype'
       }
     };
 
     const spices = [
       {
         id: 'turmeric',
-        img: 'images/turmeric.jpg',
+        img: 'images/turmeric.webp',
         price: 3.40,
         fa: {
           name: 'زردچوبه',
@@ -644,7 +798,7 @@
           usage: 'Use in stews, rice dishes, soups, or warm infusions.'
         },
         brands: [
-          { id: 'turmeric-std', img: 'images/turmeric.jpg', price: 3.40, fa: 'زردچوبه ممتاز HABIB (۲۰۰ گرم)', de: 'HABIB Kurkuma Premium (200g)', en: 'HABIB Premium Turmeric (200g)' }
+          { id: 'turmeric-std', img: 'images/turmeric.webp', price: 3.40, fa: 'زردچوبه ممتاز HABIB (۲۰۰ گرم)', de: 'HABIB Kurkuma Premium (200g)', en: 'HABIB Premium Turmeric (200g)' }
         ]
       },
       {
@@ -794,6 +948,7 @@
 
     let lang = 'fa';
     let currentSpiceId = null;
+    let activeDetailItem = null;
     let cart = [];
 
     function setLang(newLang) {
@@ -807,14 +962,27 @@
       document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroDesc').textContent = t.heroDesc;
       document.getElementById('heroBrandCaption').textContent = t.heroBrandCaption;
+      document.getElementById('perk1Title').textContent = t.perk1Title;
+      document.getElementById('perk1Desc').textContent = t.perk1Desc;
+      document.getElementById('perk2Title').textContent = t.perk2Title;
+      document.getElementById('perk2Desc').textContent = t.perk2Desc;
+      document.getElementById('perk3Title').textContent = t.perk3Title;
+      document.getElementById('perk3Desc').textContent = t.perk3Desc;
       document.getElementById('spicesHeading').textContent = t.spicesHeading;
       document.getElementById('backBtn').textContent = t.backBtn;
+      document.getElementById('qtyLabel').textContent = t.qtyLabel;
+      document.getElementById('modalAddBtn').textContent = t.addToCart;
       document.getElementById('cartLabel').textContent = t.cartLabel;
       document.getElementById('cartModalTitle').textContent = t.cartModalTitle;
       document.getElementById('totalText').textContent = t.totalText;
       document.getElementById('lblBenefits').textContent = t.lblBenefits;
       document.getElementById('lblNature').textContent = t.lblNature;
       document.getElementById('lblUsage').textContent = t.lblUsage;
+      document.getElementById('customerName').placeholder = t.namePlaceholder;
+      document.getElementById('customerAddress').placeholder = t.addrPlaceholder;
+      document.getElementById('optShipping').textContent = t.optShipping;
+      document.getElementById('optPickup').textContent = t.optPickup;
+      document.getElementById('confirmOrderBtn').textContent = t.confirmOrderBtn;
       document.getElementById('footerText').textContent = t.footer;
       updateThemeBtnText();
 
@@ -843,7 +1011,7 @@
         return `
           <article class="card">
             <div>
-              <img src="${s.img}" alt="${info.name}" class="card-img" />
+              <img src="${s.img}" alt="${info.name}" class="card-img" onclick="openSpiceDetail('${s.id}')" />
               <div style="margin-top: 10px;">
                 <span class="temperament">${info.temp}</span>
                 <h3 class="card-title">${info.name}</h3>
@@ -855,7 +1023,7 @@
                 <span>${s.price.toFixed(2)} €</span>
               </div>
               <div class="btn-row" style="margin-top: 10px;">
-                <button class="btn-prop" onclick="openProps('${s.id}')">${t.propBtn}</button>
+                <button class="btn-prop" onclick="openSpiceDetail('${s.id}')">${t.propBtn}</button>
                 <button class="btn-brands" onclick="openBrands('${s.id}')">${t.brandsBtn}</button>
               </div>
             </div>
@@ -864,17 +1032,61 @@
       }).join('');
     }
 
-    function openProps(spiceId) {
+    function openSpiceDetail(spiceId) {
       const s = spices.find(item => item.id === spiceId);
       if (!s) return;
       const info = s[lang];
+      activeDetailItem = {
+        id: s.id,
+        img: s.img,
+        price: s.price,
+        names: { fa: s.fa.name, de: s.de.name, en: s.en.name }
+      };
+      document.getElementById('mImg').src = s.img;
       document.getElementById('mTemp').textContent = info.temp;
       document.getElementById('mTitle').textContent = info.name;
       document.getElementById('mPrice').textContent = s.price.toFixed(2) + ' €';
       document.getElementById('mBenefits').textContent = info.benefits;
       document.getElementById('mNature').textContent = info.nature;
       document.getElementById('mUsage').textContent = info.usage;
-      document.getElementById('propsModal').classList.add('open');
+      document.getElementById('detailQtyInput').value = 1;
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function openBrandDetail(spiceId, brandId) {
+      const s = spices.find(item => item.id === spiceId);
+      if (!s) return;
+      const b = s.brands.find(item => item.id === brandId);
+      if (!b) return;
+      const info = s[lang];
+      activeDetailItem = {
+        id: b.id,
+        img: b.img,
+        price: b.price,
+        names: { fa: b.fa, de: b.de, en: b.en }
+      };
+      document.getElementById('mImg').src = b.img;
+      document.getElementById('mTemp').textContent = info.temp;
+      document.getElementById('mTitle').textContent = b[lang];
+      document.getElementById('mPrice').textContent = b.price.toFixed(2) + ' €';
+      document.getElementById('mBenefits').textContent = info.benefits;
+      document.getElementById('mNature').textContent = info.nature;
+      document.getElementById('mUsage').textContent = info.usage;
+      document.getElementById('detailQtyInput').value = 1;
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function stepDetailQty(delta) {
+      const inp = document.getElementById('detailQtyInput');
+      const next = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+      inp.value = next;
+    }
+
+    function addFromDetailModal() {
+      if (!activeDetailItem) return;
+      const qty = Math.max(1, parseInt(document.getElementById('detailQtyInput').value, 10) || 1);
+      addToCart(activeDetailItem.id, activeDetailItem.img, activeDetailItem.price, activeDetailItem.names, qty);
+      closeModal('productModal');
     }
 
     function openBrands(spiceId) {
@@ -901,27 +1113,30 @@
       grid.innerHTML = s.brands.map(b => `
         <article class="card">
           <div>
-            <img src="${b.img}" alt="${b[lang]}" class="card-img" />
+            <img src="${b.img}" alt="${b[lang]}" class="card-img" onclick="openBrandDetail('${s.id}', '${b.id}')" />
             <h3 class="card-title" style="margin-top: 10px;">${b[lang]}</h3>
           </div>
           <div>
             <div class="price-row">
               <span>${b.price.toFixed(2)} €</span>
             </div>
-            <button class="btn-add" style="margin-top: 10px;" onclick="addToCart('${b.id}', '${b.img}', ${b.price}, '${b.fa.replace(/'/g, "\\'")}', '${b.de.replace(/'/g, "\\'")}', '${b.en.replace(/'/g, "\\'")}')">
-              ${t.addToCart}
-            </button>
+            <div class="btn-row" style="margin-top: 10px;">
+              <button class="btn-prop" onclick="openBrandDetail('${s.id}', '${b.id}')">${t.propBtn}</button>
+              <button class="btn-add" onclick='addToCart(${JSON.stringify(b.id)}, ${JSON.stringify(b.img)}, ${b.price}, ${JSON.stringify({ fa: b.fa, de: b.de, en: b.en })}, 1)'>
+                ${t.addToCart}
+              </button>
+            </div>
           </div>
         </article>
       `).join('');
     }
 
-    function addToCart(id, img, price, faName, deName, enName) {
+    function addToCart(id, img, price, namesObj, qty = 1) {
       const found = cart.find(item => item.id === id);
       if (found) {
-        found.qty += 1;
+        found.qty += qty;
       } else {
-        cart.push({ id, img, price, names: { fa: faName, de: deName, en: enName }, qty: 1 });
+        cart.push({ id, img, price, names: namesObj, qty });
       }
       renderCart();
     }
@@ -966,6 +1181,23 @@
 
       const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       document.getElementById('cartTotal').textContent = total.toFixed(2) + ' €';
+    }
+
+    function prepareOrderSummary() {
+      const box = document.getElementById('orderSummaryBox');
+      if (cart.length === 0) {
+        box.style.display = 'block';
+        box.textContent = ui[lang].needCartAlert;
+        return;
+      }
+      const name = document.getElementById('customerName').value.trim() || '-';
+      const addr = document.getElementById('customerAddress').value.trim() || '-';
+      const method = document.getElementById('deliveryMethod').selectedOptions[0].textContent;
+      const itemsText = cart.map(i => `• ${i.names[lang]} × ${i.qty} = ${(i.price * i.qty).toFixed(2)} €`).join('\n');
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0).toFixed(2);
+
+      box.style.display = 'block';
+      box.textContent = `${ui[lang].summaryHeader}\n${name} | ${method}\n${addr}\n\n${itemsText}\n\n${ui[lang].totalText}: ${total} €`;
     }
 
     function openCart() {
