@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HABIB — Minimal 3D Luxury Store Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #0D0B0A;
+      --surface: #161311;
+      --surface-soft: #1F1A17;
+      --text: #F5EFE6;
+      --muted: #A99E92;
+      --gold: #D49B42;
+      --gold-soft: rgba(212, 155, 66, 0.14);
+      --border: rgba(245, 239, 230, 0.10);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 11, 10, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .brand-loc {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #14100C;
+    }
+
+    /* Hero 3D Section */
+    .hero {
+      padding: 54px 0 64px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 155, 66, 0.35);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #14100C;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .canvas-stage {
+      position: relative;
+      height: 410px;
+      border-radius: 28px;
+      background: radial-gradient(circle at center, #241D17 0%, #120F0D 75%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    #threeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-badge {
+      position: absolute;
+      bottom: 16px;
+      inset-inline-start: 16px;
+      background: rgba(13, 11, 10, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Section Header */
+    .section-head {
+      margin: 24px 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      padding-bottom: 80px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 155, 66, 0.55);
+    }
+
+    .product-visual {
+      height: 165px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .orb {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      box-shadow: inset -12px -12px 24px rgba(0,0,0,0.45), 0 14px 30px rgba(0,0,0,0.35);
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .orb {
+      transform: scale(1.1) rotate(8deg);
+    }
+
+    .temperament-tag {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      background: rgba(13, 11, 10, 0.78);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-short {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .inspect-link {
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 6, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid rgba(212, 155, 66, 0.35);
+      border-radius: 26px;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.6);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      inset-inline-end: 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .modal-box h3 {
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+    }
+
+    .detail-block {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .detail-block h4 {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .detail-block p {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+      }
+      .canvas-stage {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-name">HABIB</span>
+        <span class="brand-loc">HAMBURG · FRANKFURT · MÜNCHEN</span>
+      </div>
+
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="de" onclick="setLanguage('de')">DE</button>
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" data-lang="fa" onclick="setLanguage('fa')">فارسی</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-kicker" id="heroKicker"></span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroDesc"></p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-gold" id="heroCta"></a>
+          <button class="btn-outline" onclick="openProductModal(0)" id="heroSecondary"></button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="threeCanvas"></canvas>
+        <span class="stage-badge" id="stageBadge"></span>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="section-head">
+        <div>
+          <h2 id="catalogTitle"></h2>
+          <p id="catalogSub"></p>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" id="footerText"></div>
+  </footer>
+
+  <!-- Modal for Product Properties & Temperament -->
+  <div class="modal-backdrop" id="productModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()" aria-label="Close">×</button>
+      <span class="modal-pill" id="modalTemperament"></span>
+      <h3 id="modalTitle"></h3>
+
+      <div class="detail-block">
+        <h4 id="labelBenefits"></h4>
+        <p id="modalBenefits"></p>
+      </div>
+
+      <div class="detail-block">
+        <h4 id="labelNature"></h4>
+        <p id="modalNature"></p>
+      </div>
+
+      <div class="detail-block">
+        <h4 id="labelUsage"></h4>
+        <p id="modalUsage"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const uiCopy = {
+      de: {
+        dir: "ltr",
+        heroKicker: "MINIMAL LUXURY · NATURKOST & FEINKOST",
+        heroTitle: "Edle Naturprodukte mit Wirkung, Herkunft und Tradition.",
+        heroDesc: "Entdecken Sie handverlesenen Weihrauch, Pistazien, Mandeln und Rosinen – mit klaren Informationen zu Nährwerten, Wirkung und traditioneller Naturlehre.",
+        heroCta: "Sortiment entdecken",
+        heroSecondary: "Beispiel: Weihrauch (Kondor) ansehen",
+        stageBadge: "Interaktive 3D-Ansicht · Maus bewegen",
+        catalogTitle: "Ausgewählte Spezialitäten",
+        catalogSub: "Klicken Sie auf ein Produkt, um Wirkung, Eigenschaft (Temperament) und Verwendung zu sehen.",
+        inspectBtn: "Wirkung & Eigenschaft →",
+        labelBenefits: "Gesundheitliche Vorteile & Eigenschaften",
+        labelNature: "Traditionelle Einordnung (Naturlehre / Temperament)",
+        labelUsage: "Empfohlene Verwendung",
+        footerText: "HABIB Feinkost & Naturprodukte · Prototyp für mehrsprachigen Online-Shop (DE / EN / FA)"
+      },
+      en: {
+        dir: "ltr",
+        heroKicker: "MINIMAL LUXURY · NATURAL DELICACIES",
+        heroTitle: "Curated Botanicals & Nuts with Clear Health Benefits.",
+        heroDesc: "Explore premium frankincense, pistachios, almonds, and dark raisins—complete with transparent nutritional benefits and traditional temperament insights.",
+        heroCta: "Explore Collection",
+        heroSecondary: "Inspect Frankincense (Kondor)",
+        stageBadge: "Interactive 3D Showcase · Move Cursor",
+        catalogTitle: "Signature Selection",
+        catalogSub: "Click any item to view its health properties, traditional nature, and daily usage.",
+        inspectBtn: "View Properties →",
+        labelBenefits: "Key Health Benefits & Properties",
+        labelNature: "Traditional Temperament & Nature",
+        labelUsage: "Suggested Use",
+        footerText: "HABIB Gourmet & Botanicals · Trilingual Storefront Prototype (DE / EN / FA)"
+      },
+      fa: {
+        dir: "rtl",
+        heroKicker: "طراحی مینیمال و لوکس · خوراکی‌های اصیل و طبیعی",
+        heroTitle: "خوراکی‌های دست‌چین با شناخت کامل خواص و طبع هر محصول.",
+        heroDesc: "معرفی مدرن کندر، پسته، بادام، کشمش سبز و مویز؛ همراه با توضیح شفاف خواص تغذیه‌ای و طبع سنتی به سه زبان برای مشتریان آلمانی و فارسی‌زبان.",
+        heroCta: "مشاهده محصولات",
+        heroSecondary: "مشاهده نمونه: خواص و طبع کندر",
+        stageBadge: "نمای سه‌بعدی تعاملی · موس را حرکت دهید",
+        catalogTitle: "محصولات منتخب فروشگاه",
+        catalogSub: "روی هر محصول بزنید تا خواص، طبع سنتی و روش مصرف آن را ببینید.",
+        inspectBtn: "مشاهده خواص و طبع ←",
+        labelBenefits: "خواص تغذیه‌ای و درمانی",
+        labelNature: "طبع و مزاج در طب سنتی",
+        labelUsage: "روش پیشنهادی مصرف",
+        footerText: "فروشگاه مدرن HABIB · پیش‌نمایش سایت سه‌زبانه (آلمانی / انگلیسی / فارسی)"
+      }
+    };
+
+    const products = [
+      {
+        price: "9,90 €",
+        color: "radial-gradient(circle at 30% 30%, #F4E3B2, #B98732)",
+        bg: "linear-gradient(145deg, #241D14, #14110E)",
+        de: {
+          name: "Echter Weihrauch (Kondor)",
+          temperament: "Warm & Trocken",
+          short: "Naturharz für Konzentration, Atemwege und innere Ruhe.",
+          benefits: "Unterstützt die geistige Klarheit, wirkt beruhigend und wird traditionell zur Stärkung von Gedächtnis und Atemwegen geschätzt.",
+          nature: "Warm und trocken (2. Grad) – hilft, überschüssige Feuchtigkeit auszugleichen und Vitalität zu fördern.",
+          usage: "Ein kleines Stück über Nacht in Wasser einweichen und morgens trinken oder klassisch als Räucherwerk nutzen."
+        },
+        en: {
+          name: "Pure Frankincense (Kondor)",
+          temperament: "Warm & Dry",
+          short: "Natural botanical resin prized for focus and respiratory comfort.",
+          benefits: "Supports memory, mental clarity, and digestive balance while offering natural soothing properties.",
+          nature: "Warm and dry – traditionally used to balance excess moisture and promote alertness.",
+          usage: "Soak a small resin tear in water overnight or use gently as aromatic incense."
+        },
+        fa: {
+          name: "کندر خوراکی اصل",
+          temperament: "طبع: گرم و خشک",
+          short: "صمغ طبیعی و ارزشمند برای تقویت حافظه، تمرکز و آرامش.",
+          benefits: "سرشار از ترکیبات گیاهی مفید برای تقویت حافظه، افزایش تمرکز، بهبود عملکرد گوارش و شادابی ذهن.",
+          nature: "گرم و خشک (درجه دوم) — مناسب برای کاهش سردی و رطوبت بدن و ایجاد نشاط ذهنی.",
+          usage: "مقدار کمی را شب در یک لیوان آب خیس کرده و صبح میل کنید یا به‌صورت جویدنی مصرف شود."
+        }
+      },
+      {
+        price: "14,50 €",
+        color: "radial-gradient(circle at 30% 30%, #9DC164, #4D6B2A)",
+        bg: "linear-gradient(145deg, #1B2215, #121510)",
+        de: {
+          name: "Edle Pistazien (geröstet)",
+          temperament: "Warm & Trocken",
+          short: "Reich an pflanzlichem Eiweiß, Eisen und gesunden Fettsäuren.",
+          benefits: "Liefert wertvolle Antioxidantien, Vitamin B6, Kalium und unterstützt Herz-Kreislauf sowie nachhaltige Energie.",
+          nature: "Warm und trocken – kräftigend für Körper und Geist.",
+          usage: "Ideal als gesunder Snack zwischendurch, im Müsli oder zur Verfeinerung feiner Speisen."
+        },
+        en: {
+          name: "Premium Roasted Pistachios",
+          temperament: "Warm & Dry",
+          short: "Rich in plant protein, iron, and heart-friendly fats.",
+          benefits: "Packed with antioxidants, vitamin B6, and potassium to support cardiovascular health and steady energy.",
+          nature: "Warm and dry – naturally energizing and nourishing.",
+          usage: "Enjoy as a daily gourmet snack or pair with salads and desserts."
+        },
+        fa: {
+          name: "پسته دست‌چین ممتاز",
+          temperament: "طبع: گرم و خشک",
+          short: "منبع غنی آهن، پروتئین گیاهی و انرژی طبیعی برای بدن.",
+          benefits: "سرشار از آنتی‌اکسیدان، پتاسیم و ویتامین B6؛ مفید برای خون‌سازی، سلامت قلب و تقویت قوای جسمی.",
+          nature: "گرم و خشک — خون‌ساز و مقوی برای ذهن و بدن.",
+          usage: "به‌عنوان میان‌وعده سالم روزانه یا همراه با خشکبار و دسرها مصرف شود."
+        }
+      },
+      {
+        price: "11,20 €",
+        color: "radial-gradient(circle at 30% 30%, #E0B882, #8C5E2B)",
+        bg: "linear-gradient(145deg, #231B13, #13100D)",
+        de: {
+          name: "Naturbelassene Mandeln",
+          temperament: "Ausgewogen (leicht warm)",
+          short: "Knackige Mandeln voller Vitamin E, Magnesium und Calcium.",
+          benefits: "Fördert Hautgesundheit, Knochenstärke und sorgt dank Ballaststoffen für langanhaltende Sättigung.",
+          nature: "Ausgewogen bis leicht warm und feucht – sanft nährend und gut verträglich.",
+          usage: "Pur genießen, in Mandelmilch verarbeiten oder leicht geröstet zu Bowls geben."
+        },
+        en: {
+          name: "Raw Whole Almonds",
+          temperament: "Balanced (Mildly Warm)",
+          short: "Crunchy almonds loaded with Vitamin E, magnesium, and calcium.",
+          benefits: "Supports skin vitality, bone strength, and steady blood sugar through clean fiber and healthy fats.",
+          nature: "Balanced to mildly warm and moist – gentle and deeply nourishing.",
+          usage: "Eat raw, soak and peel for breakfast, or blend into fresh almond milk."
+        },
+        fa: {
+          name: "بادام درختی خام و درشت",
+          temperament: "طبع: معتدل و کمی گرم",
+          short: "سرشار از ویتامین E، کلسیم و منیزیم برای سلامت پوست و استخوان.",
+          benefits: "تقویت‌کننده سیستم عصبی، مفید برای استحکام استخوان‌ها، شادابی پوست و تامین انرژی پایدار.",
+          nature: "معتدل رو به گرم و تر — ملایم، سازگار با اغلب مزاج‌ها و بسیار مغذی.",
+          usage: "به‌صورت خام، خیس‌خورده و پوست‌کنده در صبحانه یا همراه با عسل میل شود."
+        }
+      },
+      {
+        price: "7,80 €",
+        color: "radial-gradient(circle at 30% 30%, #C8CE6B, #727928)",
+        bg: "linear-gradient(145deg, #1E2113, #12140E)",
+        de: {
+          name: "Grüne Edel-Rosinen (Kashmesh)",
+          temperament: "Warm & Feucht",
+          short: "Sonnengetrocknete grüne Rosinen mit natürlicher Süße.",
+          benefits: "Schneller natürlicher Energielieferant, reich an Ballaststoffen, Kalium und B-Vitaminen ohne Zuckerzusatz.",
+          nature: "Warm und feucht – sanft für die Verdauung und belebend bei Müdigkeit.",
+          usage: "Perfekt zum Tee, im Porridge oder kombiniert mit Mandeln und Walnüssen."
+        },
+        en: {
+          name: "Green Sun-Dried Raisins",
+          temperament: "Warm & Moist",
+          short: "Naturally sweet green raisins dried gently in the shade.",
+          benefits: "Provides clean natural energy, dietary fiber, and potassium with zero added sugar.",
+          nature: "Warm and moist – gentle on digestion and uplifting against fatigue.",
+          usage: "Serve alongside herbal tea, oats, or mixed with raw nuts."
+        },
+        fa: {
+          name: "کشمش سبز قلمی سایه‌خشک",
+          temperament: "طبع: گرم و تر",
+          short: "شیرینی طبیعی و سالم سرشار از پتاسیم و فیبر بدون قند افزوده.",
+          benefits: "تامین‌کننده سریع انرژی سالم، کمک به بهبود گوارش و جایگزین عالی قند در کنار چای.",
+          nature: "گرم و تر — ملایم برای معده و نشاط‌آور برای رفع خستگی روزانه.",
+          usage: "همراه با چای، دمنوش‌های گیاهی یا مخلوط با مغزهای خام مصرف شود."
+        }
+      },
+      {
+        price: "8,90 €",
+        color: "radial-gradient(circle at 30% 30%, #7C4D6B, #351B2D)",
+        bg: "linear-gradient(145deg, #21151E, #130E12)",
+        de: {
+          name: "Schwarze Kern-Rosinen (Maviz)",
+          temperament: "Warm & Feucht",
+          short: "Dunkle Trauben-Spezialität reich an Polyphenolen und Eisen.",
+          benefits: "Besonders reich an Resveratrol, Eisen und Antioxidantien zur Unterstützung von Konzentration und Durchblutung.",
+          nature: "Warm und feucht – traditionell geschätzt zur Stärkung von Gedächtnis und Vitalität.",
+          usage: "Täglich eine kleine Handvoll pur genießen oder in Müsli und Backwaren verwenden."
+        },
+        en: {
+          name: "Dark Seeded Raisins (Maviz)",
+          temperament: "Warm & Moist",
+          short: "Rich dark raisins packed with polyphenols and natural iron.",
+          benefits: "High in resveratrol and antioxidants to support healthy circulation, stamina, and cognitive focus.",
+          nature: "Warm and moist – traditionally prized for vitality and memory support.",
+          usage: "Enjoy a small handful daily on its own or paired with walnuts."
+        },
+        fa: {
+          name: "مویز سیاه هسته‌دار اعلا",
+          temperament: "طبع: گرم و تر",
+          short: "غنی از آنتی‌اکسیدان، آهن و ترکیبات مفید برای قلب و حافظه.",
+          benefits: "سرشار از پلی‌فنول‌ها و آهن طبیعی؛ مفید برای تقویت حافظه، خون‌رسانی و افزایش توان جسمی.",
+          nature: "گرم و تر — یکی از بهترین خوراکی‌های سنتی برای تقویت ذهن و رفع ضعف.",
+          usage: "روزانه چند عدد به‌همراه گردو یا در کنار چای و میان‌وعده میل شود."
+        }
+      }
+    ];
+
+    let currentLang = "de";
+    let activeProductIdx = 0;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = uiCopy[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.getElementById("heroKicker").textContent = t.heroKicker;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("heroCta").textContent = t.heroCta;
+      document.getElementById("heroSecondary").textContent = t.heroSecondary;
+      document.getElementById("stageBadge").textContent = t.stageBadge;
+      document.getElementById("catalogTitle").textContent = t.catalogTitle;
+      document.getElementById("catalogSub").textContent = t.catalogSub;
+      document.getElementById("footerText").textContent = t.footerText;
+
+      renderProducts();
+      if (document.getElementById("productModal").classList.contains("open")) {
+        openProductModal(activeProductIdx);
+      }
+    }
+
+    function renderProducts() {
+      const t = uiCopy[currentLang];
+      const grid = document.getElementById("productsGrid");
+
+      grid.innerHTML = products.map((p, idx) => {
+        const info = p[currentLang];
+        return `
+          <article class="product-card" onclick="openProductModal(${idx})">
+            <div>
+              <div class="product-visual" style="background: ${p.bg};">
+                <span class="temperament-tag">${info.temperament}</span>
+                <div class="orb" style="background: ${p.color};"></div>
+              </div>
+              <h3 class="product-title">${info.name}</h3>
+              <p class="product-short">${info.short}</p>
+            </div>
+            <div class="card-footer">
+              <span class="price">${p.price}</span>
+              <span class="inspect-link">${t.inspectBtn}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(idx) {
+      activeProductIdx = idx;
+      const t = uiCopy[currentLang];
+      const info = products[idx][currentLang];
+
+      document.getElementById("modalTemperament").textContent = info.temperament;
+      document.getElementById("modalTitle").textContent = info.name;
+      document.getElementById("labelBenefits").textContent = t.labelBenefits;
+      document.getElementById("modalBenefits").textContent = info.benefits;
+      document.getElementById("labelNature").textContent = t.labelNature;
+      document.getElementById("modalNature").textContent = info.nature;
+      document.getElementById("labelUsage").textContent = t.labelUsage;
+      document.getElementById("modalUsage").textContent = info.usage;
+
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "productModal") closeModal();
+    }
+
+    // Minimal Interactive 3D Scene (Three.js)
+    function init3DScene() {
+      const canvas = document.getElementById("threeCanvas");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.z = 5.2;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const ambientLight = new THREE.AmbientLight(0xfff4e0, 0.65);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.PointLight(0xd49b42, 2.2, 20);
+      keyLight.position.set(3.5, 3, 4);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0x7c8f52, 1.2, 20);
+      rimLight.position.set(-3.5, -2.5, 3);
+      scene.add(rimLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Central Amber/Saffron Crystal Core (representing Kondor resin & saffron)
+      const coreGeo = new THREE.IcosahedronGeometry(1.15, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0xd49b42,
+        roughness: 0.22,
+        metalness: 0.35
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      group.add(coreMesh);
+
+      // Minimal Halo Ring
+      const ringGeo = new THREE.TorusGeometry(1.75, 0.025, 16, 100);
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: 0xf5efe6,
+        roughness: 0.3,
+        metalness: 0.7
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 2.6;
+      group.add(ringMesh);
+
+      // Orbiting Botanical Spheres (Pistachio, Almond, Maviz)
+      const satelliteSpecs = [
+        { color: 0x88b04b, radius: 0.22, dist: 1.9, speed: 1.0, offset: 0 },
+        { color: 0xc9965b, radius: 0.19, dist: 2.1, speed: 0.8, offset: 2.1 },
+        { color: 0x6b3a5b, radius: 0.20, dist: 1.85, speed: 1.2, offset: 4.2 }
+      ];
+
+      const satellites = satelliteSpecs.map(s => {
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(s.radius, 24, 24),
+          new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.3, metalness: 0.2 })
+        );
+        group.add(mesh);
+        return { mesh, ...s };
+      });
+
+      let mouseX = 0;
+      let mouseY = 0;
+      window.addEventListener("mousemove", e => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.9;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 0.9;
+      });
+
+      window.addEventListener("resize", () => {
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        coreMesh.rotation.y = t * 0.35;
+        coreMesh.rotation.x = Math.sin(t * 0.4) * 0.2;
+        ringMesh.rotation.z = t * 0.2;
+
+        satellites.forEach(s => {
+          const angle = t * s.speed + s.offset;
+          s.mesh.position.set(
+            Math.cos(angle) * s.dist,
+            Math.sin(angle * 1.3) * 0.55,
+            Math.sin(angle) * s.dist
+          );
+        });
+
+        group.rotation.y += (mouseX - group.rotation.y) * 0.05;
+        group.rotation.x += (mouseY - group.rotation.x) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    setLanguage("de");
+    init3DScene();
+  </script>
+</body>
+</html>
