@@ -20,6 +20,7 @@
       --green-soft: rgba(136, 176, 75, 0.15);
       --border: rgba(245, 239, 230, 0.10);
       --radius: 22px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="light"] {
@@ -140,6 +141,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
     }
 
     .lang-btn.active {
@@ -166,6 +168,19 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .cart-btn.bump {
+      animation: cartBump 0.48s var(--ease);
+      box-shadow: 0 0 0 6px var(--gold-soft);
+    }
+
+    @keyframes cartBump {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.13) translateY(-2px); }
+      65% { transform: scale(0.96); }
+      100% { transform: scale(1); }
     }
 
     .badge-num {
@@ -179,6 +194,17 @@
       align-items: center;
       justify-content: center;
       padding: 0 5px;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .badge-num.pop {
+      animation: badgePop 0.45s var(--ease);
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.42); }
+      100% { transform: scale(1); }
     }
 
     /* Hero */
@@ -279,6 +305,11 @@
       border-radius: 12px;
       font-size: 0.9rem;
       font-weight: 800;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
     }
 
     .grid {
@@ -297,6 +328,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
     }
 
     .card-img {
@@ -383,6 +420,59 @@
       border-radius: 12px;
       font-size: 0.88rem;
       font-weight: 800;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .btn-add:active {
+      transform: scale(0.96);
+    }
+
+    .btn-add.added {
+      background: var(--green);
+      color: #12100D;
+      animation: addedPulse 0.45s var(--ease);
+    }
+
+    @keyframes addedPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Toast Notification */
+    .cart-toast {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-start: 22px;
+      z-index: 80;
+      background: var(--surface);
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
     }
 
     /* Modals */
@@ -411,6 +501,12 @@
       border-radius: var(--radius);
       padding: 24px;
       position: relative;
+      animation: modalIn 0.26s var(--ease);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .close-x {
@@ -550,7 +646,7 @@
 
         <button class="pill-btn" onclick="toggleTheme()" id="themeBtn"></button>
 
-        <button class="cart-btn" onclick="openCart()">
+        <button class="cart-btn" id="headerCartBtn" onclick="openCart()">
           <span id="cartLabel"></span>
           <span class="badge-num" id="cartCount">0</span>
         </button>
@@ -607,6 +703,11 @@
     </section>
   </main>
 
+  <div class="cart-toast" id="cartToast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="cartToastText"></span>
+  </div>
+
   <footer>
     <div class="container" id="footerText"></div>
   </footer>
@@ -625,7 +726,7 @@
         <button class="qty-btn" onclick="stepDetailQty(-1)">-</button>
         <input type="number" id="detailQtyInput" class="qty-input" value="1" min="1" max="99" />
         <button class="qty-btn" onclick="stepDetailQty(1)">+</button>
-        <button class="btn-add" style="width: auto; flex: 1;" onclick="addFromDetailModal()" id="modalAddBtn"></button>
+        <button class="btn-add" style="width: auto; flex: 1;" onclick="addFromDetailModal(this)" id="modalAddBtn"></button>
       </div>
 
       <div class="info-box">
@@ -688,6 +789,8 @@
         propBtn: 'Ansicht & Wirkung',
         brandsBtn: 'Marken & Preise',
         addToCart: 'In den Warenkorb',
+        addedLabel: '✓ Hinzugefügt',
+        toastAdded: (name, qty) => `${qty}× ${name} zum Warenkorb hinzugefügt`,
         qtyLabel: 'Menge:',
         cartLabel: 'Warenkorb',
         cartModalTitle: 'Ihr Warenkorb',
@@ -724,6 +827,8 @@
         propBtn: 'نمایش و خواص',
         brandsBtn: 'مارک‌ها و قیمت',
         addToCart: 'افزودن به سبد خرید',
+        addedLabel: '✓ به سبد اضافه شد',
+        toastAdded: (name, qty) => `${qty} عدد «${name}» به سبد خرید اضافه شد`,
         qtyLabel: 'تعداد:',
         cartLabel: 'سبد خرید',
         cartModalTitle: 'سبد خرید شما',
@@ -760,6 +865,8 @@
         propBtn: 'View & Benefits',
         brandsBtn: 'Brands & Prices',
         addToCart: 'Add to Cart',
+        addedLabel: '✓ Added',
+        toastAdded: (name, qty) => `Added ${qty}× ${name} to cart`,
         qtyLabel: 'Quantity:',
         cartLabel: 'Cart',
         cartModalTitle: 'Your Shopping Cart',
@@ -1023,6 +1130,39 @@
     let currentSpiceId = null;
     let activeDetailItem = null;
     let cart = [];
+    let toastTimer = null;
+
+    function triggerCartMotion(itemName, qty, btnEl) {
+      const cartBtn = document.getElementById('headerCartBtn');
+      const countEl = document.getElementById('cartCount');
+      const toast = document.getElementById('cartToast');
+      const toastText = document.getElementById('cartToastText');
+
+      cartBtn.classList.remove('bump');
+      countEl.classList.remove('pop');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('bump');
+      countEl.classList.add('pop');
+
+      toastText.textContent = ui[lang].toastAdded(itemName, qty);
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+
+      if (btnEl) {
+        const prevHtml = btnEl.dataset.origLabel || btnEl.textContent;
+        btnEl.dataset.origLabel = prevHtml;
+        btnEl.textContent = ui[lang].addedLabel;
+        btnEl.classList.add('added');
+        clearTimeout(btnEl._addedTimer);
+        btnEl._addedTimer = setTimeout(() => {
+          btnEl.textContent = ui[lang].addToCart;
+          btnEl.classList.remove('added');
+        }, 1200);
+      }
+    }
 
     function setLang(newLang) {
       lang = newLang;
@@ -1156,10 +1296,10 @@
       inp.value = next;
     }
 
-    function addFromDetailModal() {
+    function addFromDetailModal(btnEl) {
       if (!activeDetailItem) return;
       const qty = Math.max(1, parseInt(document.getElementById('detailQtyInput').value, 10) || 1);
-      addToCart(activeDetailItem.id, activeDetailItem.img, activeDetailItem.price, activeDetailItem.names, qty);
+      addToCart(activeDetailItem.id, activeDetailItem.img, activeDetailItem.price, activeDetailItem.names, qty, btnEl);
       closeModal('productModal');
     }
 
@@ -1196,7 +1336,7 @@
             </div>
             <div class="btn-row" style="margin-top: 10px;">
               <button class="btn-prop" onclick="openBrandDetail('${s.id}', '${b.id}')">${t.propBtn}</button>
-              <button class="btn-add" onclick='addToCart(${JSON.stringify(b.id)}, ${JSON.stringify(b.img)}, ${b.price}, ${JSON.stringify({ de: b.de, fa: b.fa, en: b.en })}, 1)'>
+              <button class="btn-add" onclick='addToCart(${JSON.stringify(b.id)}, ${JSON.stringify(b.img)}, ${b.price}, ${JSON.stringify({ de: b.de, fa: b.fa, en: b.en })}, 1, this)'>
                 ${t.addToCart}
               </button>
             </div>
@@ -1205,7 +1345,7 @@
       `).join('');
     }
 
-    function addToCart(id, img, price, namesObj, qty = 1) {
+    function addToCart(id, img, price, namesObj, qty = 1, btnEl = null) {
       const found = cart.find(item => item.id === id);
       if (found) {
         found.qty += qty;
@@ -1213,6 +1353,7 @@
         cart.push({ id, img, price, names: namesObj, qty });
       }
       renderCart();
+      triggerCartMotion(namesObj[lang], qty, btnEl);
     }
 
     function changeQty(id, delta) {
