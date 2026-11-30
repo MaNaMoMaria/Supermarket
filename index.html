@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="de" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,14 +44,13 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
       line-height: 1.75;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    html[lang="de"] body,
-    html[lang="en"] body {
-      font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
     }
 
     button, input, select {
@@ -533,8 +532,8 @@
 
       <div class="controls">
         <div class="lang-group">
-          <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
-          <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+          <button class="lang-btn active" data-lang="de" onclick="setLang('de')">DE</button>
+          <button class="lang-btn" data-lang="fa" onclick="setLang('fa')">فارسی</button>
           <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
         </div>
 
@@ -658,42 +657,6 @@
 
   <script>
     const ui = {
-      fa: {
-        dir: 'rtl',
-        kicker: 'ادویه‌های طبیعی · هامبورگ · فرانکفورت · مونیخ',
-        heroTitle: 'فروشگاه مدرن HABIB MARKET با معرفی خواص، طبع و برندها',
-        heroDesc: 'روی عکس یا دکمه هر محصول بزنید تا عکس کامل آن را ببینید، تعداد دلخواه را انتخاب کنید و به سبد خرید اضافه کنید.',
-        heroBrandCaption: 'هویت بصری HABIB MARKET',
-        perk1Title: 'ارسال و هماهنگی منطقه‌ای',
-        perk1Desc: 'پشتیبانی از سفارش آنلاین و هماهنگی با هامبورگ، فرانکفورت و مونیخ',
-        perk2Title: 'خواص، طبع و برندها',
-        perk2Desc: 'نمایش طبع سنتی، خواص و مقایسه برندهای موجود هر محصول',
-        perk3Title: 'حریم خصوصی و اطلاعات سفارش',
-        perk3Desc: 'دریافت فقط اطلاعات لازم برای ارسال سفارش طبق استانداردهای حریم خصوصی',
-        spicesHeading: 'ادویه‌های منتخب',
-        backBtn: '← بازگشت به لیست ادویه‌ها',
-        propBtn: 'نمایش و خواص',
-        brandsBtn: 'برندها و خرید',
-        addToCart: 'افزودن به سبد خرید',
-        qtyLabel: 'تعداد:',
-        cartLabel: 'سبد خرید',
-        cartModalTitle: 'سبد خرید شما',
-        emptyCart: 'سبد خرید خالی است.',
-        totalText: 'جمع کل',
-        lblBenefits: 'خواص',
-        lblNature: 'طبع',
-        lblUsage: 'روش مصرف',
-        themeDark: 'تم تیره',
-        themeLight: 'تم روشن',
-        namePlaceholder: 'نام و نام خانوادگی مشتری',
-        addrPlaceholder: 'آدرس تحویل در آلمان (خیابان، پلاک، کدپستی، شهر)',
-        optShipping: 'ارسال پستی به آدرس مشتری',
-        optPickup: 'تحویل حضوری / هماهنگی انبار',
-        confirmOrderBtn: 'ثبت پیش‌فاکتور سفارش برای تیم و انبار',
-        needCartAlert: 'ابتدا حداقل یک محصول به سبد خرید اضافه کنید.',
-        summaryHeader: 'خلاصه سفارش آماده تحویل به بخش فروش و انبار:',
-        footer: 'HABIB MARKET · Impressum & Datenschutz · نمونه نمایشی فروشگاه ادویه'
-      },
       de: {
         dir: 'ltr',
         kicker: 'NATÜRLICHE GEWÜRZE · HAMBURG · FRANKFURT · MÜNCHEN',
@@ -729,6 +692,42 @@
         needCartAlert: 'Bitte legen Sie zuerst mindestens einen Artikel in den Warenkorb.',
         summaryHeader: 'Bestellübersicht für Verkauf & Lager:',
         footer: 'HABIB MARKET · Impressum & Datenschutz · Shop-Prototyp'
+      },
+      fa: {
+        dir: 'rtl',
+        kicker: 'ادویه‌های طبیعی · هامبورگ · فرانکفورت · مونیخ',
+        heroTitle: 'فروشگاه مدرن HABIB MARKET با معرفی خواص، طبع و برندها',
+        heroDesc: 'روی عکس یا دکمه هر محصول بزنید تا عکس کامل آن را ببینید، تعداد دلخواه را انتخاب کنید و به سبد خرید اضافه کنید.',
+        heroBrandCaption: 'هویت بصری HABIB MARKET',
+        perk1Title: 'ارسال و هماهنگی منطقه‌ای',
+        perk1Desc: 'پشتیبانی از سفارش آنلاین و هماهنگی با هامبورگ، فرانکفورت و مونیخ',
+        perk2Title: 'خواص، طبع و برندها',
+        perk2Desc: 'نمایش طبع سنتی، خواص و مقایسه برندهای موجود هر محصول',
+        perk3Title: 'حریم خصوصی و اطلاعات سفارش',
+        perk3Desc: 'دریافت فقط اطلاعات لازم برای ارسال سفارش طبق استانداردهای حریم خصوصی',
+        spicesHeading: 'ادویه‌های منتخب',
+        backBtn: '← بازگشت به لیست ادویه‌ها',
+        propBtn: 'نمایش و خواص',
+        brandsBtn: 'برندها و خرید',
+        addToCart: 'افزودن به سبد خرید',
+        qtyLabel: 'تعداد:',
+        cartLabel: 'سبد خرید',
+        cartModalTitle: 'سبد خرید شما',
+        emptyCart: 'سبد خرید خالی است.',
+        totalText: 'جمع کل',
+        lblBenefits: 'خواص',
+        lblNature: 'طبع',
+        lblUsage: 'روش مصرف',
+        themeDark: 'تم تیره',
+        themeLight: 'تم روشن',
+        namePlaceholder: 'نام و نام خانوادگی مشتری',
+        addrPlaceholder: 'آدرس تحویل در آلمان (خیابان، پلاک، کدپستی، شهر)',
+        optShipping: 'ارسال پستی به آدرس مشتری',
+        optPickup: 'تحویل حضوری / هماهنگی انبار',
+        confirmOrderBtn: 'ثبت پیش‌فاکتور سفارش برای تیم و انبار',
+        needCartAlert: 'ابتدا حداقل یک محصول به سبد خرید اضافه کنید.',
+        summaryHeader: 'خلاصه سفارش آماده تحویل به بخش فروش و انبار:',
+        footer: 'HABIB MARKET · Impressum & Datenschutz · نمونه نمایشی فروشگاه ادویه'
       },
       en: {
         dir: 'ltr',
@@ -773,14 +772,6 @@
         id: 'turmeric',
         img: 'images/turmeric.webp',
         price: 3.40,
-        fa: {
-          name: 'زردچوبه',
-          temp: 'طبع: گرم و خشک',
-          short: 'ادویه اصیل و خوش‌رنگ برای غذاها و تقویت سلامت عمومی.',
-          benefits: 'دارای کورکومین طبیعی؛ مفید برای هضم غذا، سلامت مفاصل و تقویت بدن.',
-          nature: 'گرم و خشک — مناسب برای متعادل کردن سردی مزاج.',
-          usage: 'در خورشت‌ها، برنج، سوپ یا دمنوش‌های گرم استفاده شود.'
-        },
         de: {
           name: 'Kurkuma',
           temp: 'Temperament: Warm & Trocken',
@@ -788,6 +779,14 @@
           benefits: 'Enthält Curcumin und unterstützt Verdauung sowie allgemeine Vitalität.',
           nature: 'Warm und trocken – ausgleichend bei kühler Konstitution.',
           usage: 'Für Eintöpfe, Reisgerichte, Currys oder warme Getränke verwenden.'
+        },
+        fa: {
+          name: 'زردچوبه',
+          temp: 'طبع: گرم و خشک',
+          short: 'ادویه اصیل و خوش‌رنگ برای غذاها و تقویت سلامت عمومی.',
+          benefits: 'دارای کورکومین طبیعی؛ مفید برای هضم غذا، سلامت مفاصل و تقویت بدن.',
+          nature: 'گرم و خشک — مناسب برای متعادل کردن سردی مزاج.',
+          usage: 'در خورشت‌ها، برنج، سوپ یا دمنوش‌های گرم استفاده شود.'
         },
         en: {
           name: 'Turmeric',
@@ -798,21 +797,13 @@
           usage: 'Use in stews, rice dishes, soups, or warm infusions.'
         },
         brands: [
-          { id: 'turmeric-std', img: 'images/turmeric.webp', price: 3.40, fa: 'زردچوبه ممتاز HABIB (۲۰۰ گرم)', de: 'HABIB Kurkuma Premium (200g)', en: 'HABIB Premium Turmeric (200g)' }
+          { id: 'turmeric-std', img: 'images/turmeric.webp', price: 3.40, de: 'HABIB Kurkuma Premium (200g)', fa: 'زردچوبه ممتاز HABIB (۲۰۰ گرم)', en: 'HABIB Premium Turmeric (200g)' }
         ]
       },
       {
         id: 'cinnamon',
         img: 'images/cinnamon.jpg',
         price: 3.80,
-        fa: {
-          name: 'دارچین',
-          temp: 'طبع: گرم و خشک',
-          short: 'خوش‌عطر و گرمابخش برای دمنوش، شیرینی و غذاها.',
-          benefits: 'ایجاد گرمای مطبوع، خوشبوکننده نوشیدنی و تقویت‌کننده حس نشاط.',
-          nature: 'گرم و خشک — مقوی و گرمابخش.',
-          usage: 'در چای، دمنوش، فرنی، کیک و خورشت‌های ایرانی مصرف شود.'
-        },
         de: {
           name: 'Zimt',
           temp: 'Temperament: Warm & Trocken',
@@ -820,6 +811,14 @@
           benefits: 'Sorgt für ein angenehmes Wärmegefühl und rundet Getränke sowie Gerichte ab.',
           nature: 'Warm und trocken – wärmend und belebend.',
           usage: 'In Tee, Porridge, Gebäck oder herzhaften Gerichten einsetzen.'
+        },
+        fa: {
+          name: 'دارچین',
+          temp: 'طبع: گرم و خشک',
+          short: 'خوش‌عطر و گرمابخش برای دمنوش، شیرینی و غذاها.',
+          benefits: 'ایجاد گرمای مطبوع، خوشبوکننده نوشیدنی و تقویت‌کننده حس نشاط.',
+          nature: 'گرم و خشک — مقوی و گرمابخش.',
+          usage: 'در چای، دمنوش، فرنی، کیک و خورشت‌های ایرانی مصرف شود.'
         },
         en: {
           name: 'Cinnamon',
@@ -830,21 +829,13 @@
           usage: 'Add to tea, oatmeal, baked goods, or spiced stews.'
         },
         brands: [
-          { id: 'cinnamon-std', img: 'images/cinnamon.jpg', price: 3.80, fa: 'دارچین معطر HABIB (۱۵۰ گرم)', de: 'HABIB Zimt Aroma (150g)', en: 'HABIB Aromatic Cinnamon (150g)' }
+          { id: 'cinnamon-std', img: 'images/cinnamon.jpg', price: 3.80, de: 'HABIB Zimt Aroma (150g)', fa: 'دارچین معطر HABIB (۱۵۰ گرم)', en: 'HABIB Aromatic Cinnamon (150g)' }
         ]
       },
       {
         id: 'black-pepper',
         img: 'images/black-pepper.jpg',
         price: 3.60,
-        fa: {
-          name: 'فلفل سیاه',
-          temp: 'طبع: گرم و خشک',
-          short: 'تند و معطر؛ همراه همیشگی انواع غذا و سوپ.',
-          benefits: 'تقویت‌کننده عطر و طعم غذا و کمک به هضم بهتر.',
-          nature: 'گرم و خشک — گرمابخش و محرک گوارش.',
-          usage: 'در پایان پخت یا روی غذا و سالاد اضافه شود.'
-        },
         de: {
           name: 'Schwarzer Pfeffer',
           temp: 'Temperament: Warm & Trocken',
@@ -852,6 +843,14 @@
           benefits: 'Verfeinert den Geschmack und unterstützt die Verdauung.',
           nature: 'Warm und trocken – anregend und wärmend.',
           usage: 'Frisch gemahlen oder am Ende des Garens zugeben.'
+        },
+        fa: {
+          name: 'فلفل سیاه',
+          temp: 'طبع: گرم و خشک',
+          short: 'تند و معطر؛ همراه همیشگی انواع غذا و سوپ.',
+          benefits: 'تقویت‌کننده عطر و طعم غذا و کمک به هضم بهتر.',
+          nature: 'گرم و خشک — گرمابخش و محرک گوارش.',
+          usage: 'در پایان پخت یا روی غذا و سالاد اضافه شود.'
         },
         en: {
           name: 'Black Pepper',
@@ -862,21 +861,13 @@
           usage: 'Sprinkle over dishes, soups, or grilled foods before serving.'
         },
         brands: [
-          { id: 'pepper-std', img: 'images/black-pepper.jpg', price: 3.60, fa: 'فلفل سیاه آسیاب‌شده HABIB (۱۵۰ گرم)', de: 'HABIB Schwarzer Pfeffer (150g)', en: 'HABIB Ground Black Pepper (150g)' }
+          { id: 'pepper-std', img: 'images/black-pepper.jpg', price: 3.60, de: 'HABIB Schwarzer Pfeffer (150g)', fa: 'فلفل سیاه آسیاب‌شده HABIB (۱۵۰ گرم)', en: 'HABIB Ground Black Pepper (150g)' }
         ]
       },
       {
         id: 'garlic-powder',
         img: 'images/garlic-powder.jpg',
         price: 3.50,
-        fa: {
-          name: 'پودر سیر',
-          temp: 'طبع: گرم و خشک',
-          short: 'خوش‌عطر و کاربردی برای ماست، غذاهای گوشتی و فست‌فود.',
-          benefits: 'طعم‌دهنده سریع و خوش‌عطر بدون نیاز به پوست کندن سیر تازه.',
-          nature: 'گرم و خشک — گرمابخش و مقوی.',
-          usage: 'همراه با ماست و خیار، مرغ، کباب و سس‌ها مصرف شود.'
-        },
         de: {
           name: 'Knoblauchpulver',
           temp: 'Temperament: Warm & Trocken',
@@ -884,6 +875,14 @@
           benefits: 'Schnelle Würze mit intensivem Knoblaucharoma ohne Schälen.',
           nature: 'Warm und trocken – kräftigend.',
           usage: 'In Joghurt-Dips, Marinaden, Suppen und Pfannengerichte einrühren.'
+        },
+        fa: {
+          name: 'پودر سیر',
+          temp: 'طبع: گرم و خشک',
+          short: 'خوش‌عطر و کاربردی برای ماست، غذاهای گوشتی و فست‌فود.',
+          benefits: 'طعم‌دهنده سریع و خوش‌عطر بدون نیاز به پوست کندن سیر تازه.',
+          nature: 'گرم و خشک — گرمابخش و مقوی.',
+          usage: 'همراه با ماست و خیار، مرغ، کباب و سس‌ها مصرف شود.'
         },
         en: {
           name: 'Garlic Powder',
@@ -898,16 +897,16 @@
             id: 'garlic-mitara',
             img: 'images/garlic-mitara.webp',
             price: 3.90,
-            fa: 'پودر سیر برند MITARA',
             de: 'Knoblauchpulver – Marke MITARA',
+            fa: 'پودر سیر برند MITARA',
             en: 'Garlic Powder – MITARA Brand'
           },
           {
             id: 'garlic-sarmad',
             img: 'images/garlic-sarmad.webp',
             price: 4.20,
-            fa: 'پودر سیر برند Sarmad',
             de: 'Knoblauchpulver – Marke Sarmad',
+            fa: 'پودر سیر برند Sarmad',
             en: 'Garlic Powder – Sarmad Brand'
           }
         ]
@@ -916,14 +915,6 @@
         id: 'paprika-powder',
         img: 'images/paprika-powder.jpg',
         price: 3.30,
-        fa: {
-          name: 'پودر پاپریکا',
-          temp: 'طبع: گرم و خشک',
-          short: 'رنگ قرمز چشمگیر و طعم ملایم و خوشایند برای انواع غذا.',
-          benefits: 'ایجاد رنگ طبیعی زیبا و طعم شیرین/ملایم در خوراک‌ها و سس‌ها.',
-          nature: 'گرم و خشک — خوش‌طعم و نشاط‌بخش.',
-          usage: 'در مرغ، سیب‌زمینی، خوراک‌ها و سس‌ها استفاده شود.'
-        },
         de: {
           name: 'Paprikapulver',
           temp: 'Temperament: Warm & Trocken',
@@ -931,6 +922,14 @@
           benefits: 'Verleiht Speisen eine schöne Farbe und ausgewogene Würze.',
           nature: 'Warm und trocken – aromatisch.',
           usage: 'Für Geflügel, Kartoffeln, Gulasch, Reis und Saucen verwenden.'
+        },
+        fa: {
+          name: 'پودر پاپریکا',
+          temp: 'طبع: گرم و خشک',
+          short: 'رنگ قرمز چشمگیر و طعم ملایم و خوشایند برای انواع غذا.',
+          benefits: 'ایجاد رنگ طبیعی زیبا و طعم شیرین/ملایم در خوراک‌ها و سس‌ها.',
+          nature: 'گرم و خشک — خوش‌طعم و نشاط‌بخش.',
+          usage: 'در مرغ، سیب‌زمینی، خوراک‌ها و سس‌ها استفاده شود.'
         },
         en: {
           name: 'Paprika Powder',
@@ -941,12 +940,12 @@
           usage: 'Season chicken, potatoes, stews, or roasted vegetables.'
         },
         brands: [
-          { id: 'paprika-std', img: 'images/paprika-powder.jpg', price: 3.30, fa: 'پودر پاپریکا ممتاز HABIB (۱۵۰ گرم)', de: 'HABIB Paprikapulver (150g)', en: 'HABIB Paprika Powder (150g)' }
+          { id: 'paprika-std', img: 'images/paprika-powder.jpg', price: 3.30, de: 'HABIB Paprikapulver (150g)', fa: 'پودر پاپریکا ممتاز HABIB (۱۵۰ گرم)', en: 'HABIB Paprika Powder (150g)' }
         ]
       }
     ];
 
-    let lang = 'fa';
+    let lang = 'de';
     let currentSpiceId = null;
     let activeDetailItem = null;
     let cart = [];
@@ -1040,7 +1039,7 @@
         id: s.id,
         img: s.img,
         price: s.price,
-        names: { fa: s.fa.name, de: s.de.name, en: s.en.name }
+        names: { de: s.de.name, fa: s.fa.name, en: s.en.name }
       };
       document.getElementById('mImg').src = s.img;
       document.getElementById('mTemp').textContent = info.temp;
@@ -1063,7 +1062,7 @@
         id: b.id,
         img: b.img,
         price: b.price,
-        names: { fa: b.fa, de: b.de, en: b.en }
+        names: { de: b.de, fa: b.fa, en: b.en }
       };
       document.getElementById('mImg').src = b.img;
       document.getElementById('mTemp').textContent = info.temp;
@@ -1122,7 +1121,7 @@
             </div>
             <div class="btn-row" style="margin-top: 10px;">
               <button class="btn-prop" onclick="openBrandDetail('${s.id}', '${b.id}')">${t.propBtn}</button>
-              <button class="btn-add" onclick='addToCart(${JSON.stringify(b.id)}, ${JSON.stringify(b.img)}, ${b.price}, ${JSON.stringify({ fa: b.fa, de: b.de, en: b.en })}, 1)'>
+              <button class="btn-add" onclick='addToCart(${JSON.stringify(b.id)}, ${JSON.stringify(b.img)}, ${b.price}, ${JSON.stringify({ de: b.de, fa: b.fa, en: b.en })}, 1)'>
                 ${t.addToCart}
               </button>
             </div>
@@ -1212,7 +1211,7 @@
       if (e.target.id === id) closeModal(id);
     }
 
-    setLang('fa');
+    setLang('de');
   </script>
 </body>
 </html>
