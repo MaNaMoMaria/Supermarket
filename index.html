@@ -1,524 +1,473 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HABIB — Exquisite · Gesund · Luxuriös</title>
+  <title>HABIB MARKET — Gewürze & Naturkost</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg-dark: #14100C;
-      --bg-card: #1C1916;
-      --text-light: #F5EFE6;
-      --text-muted: #A99E92;
+      --bg: #14100C;
+      --surface: #1D1814;
+      --surface-2: #26201B;
+      --text: #F5EFE6;
+      --muted: #B2A698;
       --gold: #D49B42;
-      --gold-subtle: rgba(212, 155, 66, 0.12);
-      --green: #88B04B; /* Olive Green for Health */
-      --green-subtle: rgba(136, 176, 75, 0.12);
-      --border: rgba(245, 239, 230, 0.08);
-      --radius: 24px;
-      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+      --gold-soft: rgba(212, 155, 66, 0.14);
+      --green: #88B04B;
+      --green-soft: rgba(136, 176, 75, 0.15);
+      --border: rgba(245, 239, 230, 0.10);
+      --radius: 22px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-2: #F2ECE2;
+      --text: #1B1612;
+      --muted: #685E54;
+      --gold: #B97E24;
+      --gold-soft: rgba(185, 126, 36, 0.12);
+      --green: #5E832B;
+      --green-soft: rgba(94, 131, 43, 0.12);
+      --border: rgba(27, 22, 18, 0.11);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      line-height: 1.8;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    html[lang="fa"] body {
-      font-family: 'Vazirmatn', sans-serif;
+    html[lang="de"] body,
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif;
     }
 
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
-    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
 
     .container {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(20, 16, 12, 0.92);
-      backdrop-filter: blur(14px);
+      z-index: 40;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 88px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 0;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: 6px;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    .brand-loc {
-      font-size: 0.75rem;
-      letter-spacing: 2.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .nav-right {
+    .brand-box {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 12px;
     }
 
-    .lang-switcher {
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .controls {
       display: flex;
-      background: var(--bg-card);
-      border-radius: 999px;
-      padding: 4px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-group {
+      display: flex;
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
     }
 
     .lang-btn {
-      color: var(--text-muted);
-      padding: 6px 16px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      transition: all 0.3s var(--ease);
+      color: var(--muted);
     }
 
     .lang-btn.active {
       background: var(--green);
-      color: #14100C;
+      color: #12100D;
     }
 
-    .cart-icon {
-      position: relative;
-      color: var(--text-light);
-      font-size: 1.1rem;
-      transition: color 0.3s var(--ease);
+    .pill-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .cart-icon:hover { color: var(--gold); }
-
-    .cart-count {
-      position: absolute;
-      top: -8px;
-      inset-inline-end: -8px;
+    .cart-btn {
       background: var(--gold);
       color: #14100C;
-      font-size: 0.7rem;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
       font-weight: 800;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: flex;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-num {
+      background: #14100C;
+      color: var(--gold);
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0 5px;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
-      padding: 60px 0 100px;
+      padding: 44px 0 36px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
       align-items: center;
-      gap: 60px;
     }
 
-    .hero-kicker {
+    .kicker {
       display: inline-block;
-      background: var(--green-subtle);
-      border: 1px solid rgba(136, 176, 75, 0.35);
+      background: var(--green-soft);
       color: var(--green);
-      padding: 6px 16px;
+      border: 1px solid var(--green);
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-      letter-spacing: 0.5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: 4rem;
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 24px;
-      color: var(--text-light);
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 14px;
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      margin-bottom: 36px;
-      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
     }
 
-    .btn-primary {
-      background: var(--gold);
-      color: #14100C;
-      padding: 16px 36px;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: 1rem;
-      transition: transform 0.3s var(--ease);
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-
-    .btn-primary:hover { transform: translateY(-3px); }
-
-    .canvas-wrap {
-      height: 500px;
-      background: radial-gradient(circle at center, #2A2521 0%, #14100C 85%);
-      border-radius: 30px;
+    .hero-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      overflow: hidden;
-      position: relative;
-    }
-
-    #threeCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .canvas-badge {
-      position: absolute;
-      bottom: 24px;
-      inset-inline-start: 24px;
-      background: rgba(20, 16, 12, 0.8);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      padding: 8px 16px;
-      border-radius: 999px;
-    }
-
-    /* Section Head */
-    .section-head {
-      margin-bottom: 60px;
+      border-radius: var(--radius);
+      padding: 20px;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-    }
-
-    .section-head h2 {
-      font-size: 2.5rem;
-      font-weight: 700;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      max-width: 500px;
-    }
-
-    .category-filter {
-      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 12px;
     }
 
-    .filter-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.3s var(--ease);
+    .hero-logo-preview {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--gold);
     }
 
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--green-subtle);
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    /* Products Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-      padding-bottom: 100px;
-    }
-
-    .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.3s var(--ease);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(136, 176, 75, 0.4);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    }
-
-    .product-image-wrap {
-      height: 220px;
-      margin-bottom: 20px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .product-image {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transition: transform 0.4s var(--ease);
-    }
-
-    .product-card:hover .product-image { transform: scale(1.05); }
-
-    .temperament-tag {
-      position: absolute;
-      top: 16px;
-      inset-inline-end: 16px;
-      background: var(--green-subtle);
-      border: 1px solid var(--green);
-      color: var(--green);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .product-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-light);
-    }
-
-    .product-short {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      flex-grow: 1;
-    }
-
-    .card-footer {
+    /* Sections */
+    .section-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-top: 20px;
+      gap: 12px;
+      margin: 28px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-top h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .back-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      padding-bottom: 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+
+    .temperament {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.02rem;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
     }
 
-    .product-price {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--gold);
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .btn-add-cart {
+    .btn-prop {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .btn-brands {
       background: var(--green);
-      color: #14100C;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: background 0.3s var(--ease);
+      color: #13110E;
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
-    .btn-add-cart:hover { background: #9ACA56; }
+    .btn-add {
+      width: 100%;
+      background: var(--gold);
+      color: #14100C;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
 
-    /* Cart Modal */
-    .cart-modal-overlay {
+    /* Modals */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(8px);
-      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s var(--ease);
+      padding: 18px;
+      z-index: 60;
     }
 
-    .cart-modal-overlay.open { display: flex; opacity: 1; }
+    .modal-bg.open {
+      display: flex;
+    }
 
-    .cart-modal {
+    .modal-card {
       width: 100%;
-      max-width: 500px;
-      background: var(--bg-card);
+      max-width: 560px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 36px;
-      max-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      transform: scale(0.9);
-      transition: transform 0.3s var(--ease);
+      padding: 24px;
+      position: relative;
     }
 
-    .cart-modal-overlay.open .cart-modal { transform: scale(1); }
-
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+    .close-x {
+      position: absolute;
+      top: 16px;
+      inset-inline-end: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      font-size: 1.1rem;
+      font-weight: 700;
     }
 
-    .cart-header h3 { font-size: 1.5rem; }
-
-    .close-cart {
-      color: var(--text-muted);
-      font-size: 1.5rem;
-      transition: color 0.3s var(--ease);
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 12px;
     }
 
-    .close-cart:hover { color: var(--text-light); }
-
-    .cart-items { overflow-y: auto; flex-grow: 1; padding-inline-end: 16px; }
+    .info-box h4 {
+      color: var(--gold);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
 
     .cart-item {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .cart-item-img {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .cart-item-details { flex-grow: 1; }
-
-    .cart-item-title { font-weight: 600; margin-bottom: 4px; }
-
-    .cart-item-price { font-size: 0.9rem; color: var(--gold); }
-
-    .cart-item-qty {
+    .qty-box {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg-dark);
-      border-radius: 999px;
-      padding: 4px;
     }
 
     .qty-btn {
-      width: 24px; height: 24px;
-      background: var(--bg-card);
-      color: var(--text-light);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-weight: 800;
     }
 
-    .cart-footer {
-      margin-top: 24px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-    }
-
-    .btn-checkout {
-      width: 100%;
-      background: var(--gold);
-      color: #14100C;
-      padding: 16px;
-      border-radius: 16px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    /* Footer */
     footer {
-      padding: 60px 0;
       border-top: 1px solid var(--border);
-      background: var(--bg-card);
+      padding: 24px 0;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.86rem;
     }
 
-    /* Responsive */
-    @media (max-width: 992px) {
-      .hero { grid-template-columns: 1fr; padding: 40px 0 60px; }
-      .hero h1 { font-size: 3rem; }
-      .canvas-wrap { height: 400px; }
-    }
-
-    @media (max-width: 768px) {
-      .nav-inner { height: 70px; }
-      .brand-name { font-size: 1.5rem; letter-spacing: 4px; }
-      .hero h1 { font-size: 2.5rem; }
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-name">HABIB</span>
-        <span class="brand-loc">HAMBURG · FRANKFURT · MÜNCHEN</span>
-      </a>
-      <div class="nav-right">
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button class="lang-btn active" data-lang="de" onclick="switchLanguage('de')">DE</button>
-          <button class="lang-btn" data-lang="fa" onclick="switchLanguage('fa')">FA</button>
+      <div class="brand-box">
+        <img src="habib-logo.jpg" alt="HABIB MARKET" class="brand-logo" />
+        <div>
+          <div class="brand-title">HABIB MARKET</div>
+          <div class="brand-sub">HAMBURG · FRANKFURT · MÜNCHEN</div>
         </div>
-        <button class="cart-icon" onclick="openCart()" aria-label="Shopping Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          <span class="cart-count" id="cartCount">0</span>
+      </div>
+
+      <div class="controls">
+        <div class="lang-group">
+          <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+          <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+
+        <button class="pill-btn" onclick="toggleTheme()" id="themeBtn"></button>
+
+        <button class="cart-btn" onclick="openCart()">
+          <span id="cartLabel"></span>
+          <span class="badge-num" id="cartCount">0</span>
         </button>
       </div>
     </div>
@@ -527,434 +476,511 @@
   <main class="container">
     <section class="hero">
       <div>
-        <span class="hero-kicker" id="heroKicker"></span>
+        <span class="kicker" id="kickerText"></span>
         <h1 id="heroTitle"></h1>
         <p id="heroDesc"></p>
-        <button class="btn-primary" onclick="scrollToCatalog()" id="heroCta">
-          Zum Sortiment
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
-        </button>
       </div>
-      <div class="canvas-wrap">
-        <canvas id="threeCanvas"></canvas>
-        <span class="canvas-badge" id="canvasBadge"></span>
+      <div class="hero-card">
+        <img src="habib-logo.jpg" alt="HABIB MARKET Logo" class="hero-logo-preview" />
+        <strong id="heroBrandCaption"></strong>
       </div>
     </section>
 
-    <section id="catalog">
-      <div class="section-head">
-        <div>
-          <h2 id="catalogTitle">Entdecken Sie unsere Auswahl</h2>
-          <p id="catalogSub">Handverlesen für Ihre Gesundheit und Genussmomente.</p>
-        </div>
-        <div class="category-filter" id="categoryFilter">
-          <!-- Buttons will be generated by JS -->
-        </div>
+    <!-- Main Spices View -->
+    <section id="spicesView">
+      <div class="section-top">
+        <h2 id="spicesHeading"></h2>
       </div>
+      <div class="grid" id="spicesGrid"></div>
+    </section>
 
-      <div class="products-grid" id="productsGrid">
-        <!-- Products will be generated by JS -->
+    <!-- Brands View for Selected Spice (e.g., Garlic Powder) -->
+    <section id="brandsView" style="display: none;">
+      <div class="section-top">
+        <h2 id="brandsHeading"></h2>
+        <button class="back-btn" onclick="showSpicesView()" id="backBtn"></button>
       </div>
+      <div class="grid" id="brandsGrid"></div>
     </section>
   </main>
 
   <footer>
-    <div class="container" id="footerText">
-      © 2024 HABIB Premium Market. Alle Rechte vorbehalten. · Impressum · Datenschutz
-    </div>
+    <div class="container" id="footerText"></div>
   </footer>
 
-  <!-- Shopping Cart Modal -->
-  <div class="cart-modal-overlay" id="cartModalOverlay" onclick="closeModalOnOverlay(event)">
-    <div class="cart-modal" onclick="event.stopPropagation()">
-      <div class="cart-header">
-        <h3 id="cartTitle">Ihr Warenkorb</h3>
-        <button class="close-cart" onclick="closeCart()">×</button>
+  <!-- Properties Modal -->
+  <div class="modal-bg" id="propsModal" onclick="closeOnBg(event, 'propsModal')">
+    <div class="modal-card">
+      <button class="close-x" onclick="closeModal('propsModal')">×</button>
+      <span class="temperament" id="mTemp"></span>
+      <h3 id="mTitle" style="font-size: 1.35rem; margin-bottom: 6px;"></h3>
+      <div id="mPrice" style="color: var(--gold); font-weight: 800;"></div>
+
+      <div class="info-box">
+        <h4 id="lblBenefits"></h4>
+        <p id="mBenefits"></p>
       </div>
-      <div class="cart-items" id="cartItemsContainer">
-        <!-- Cart items will be generated by JS -->
+      <div class="info-box">
+        <h4 id="lblNature"></h4>
+        <p id="mNature"></p>
       </div>
-      <div class="cart-footer">
-        <div class="cart-total">
-          <span id="totalLabel">Gesamt</span>
-          <span id="cartTotalAmount">0,00 €</span>
-        </div>
-        <button class="btn-checkout" id="checkoutBtn">Zur Kasse</button>
+      <div class="info-box">
+        <h4 id="lblUsage"></h4>
+        <p id="mUsage"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal" onclick="closeOnBg(event, 'cartModal')">
+    <div class="modal-card">
+      <button class="close-x" onclick="closeModal('cartModal')">×</button>
+      <h3 id="cartModalTitle" style="font-size: 1.3rem; margin-bottom: 14px;"></h3>
+      <div id="cartItemsList"></div>
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; margin-top: 16px;">
+        <span id="totalText"></span>
+        <span id="cartTotal" style="color: var(--gold);">0.00 €</span>
       </div>
     </div>
   </div>
 
   <script>
-    // --- Data & Content ---
-    const content = {
-      de: {
-        dir: 'ltr',
-        heroKicker: 'Exquisite Naturprodukte · Premium-Qualität',
-        heroTitle: 'Gesundheit und Luxus vereint.',
-        heroDesc: 'Entdecken Sie unsere handverlesenen persischen und orientalischen Spezialitäten – von Nüssen bis zu seltenen Kräutern. Für höchste Ansprüche.',
-        heroCta: 'Jetzt Einkaufen',
-        canvasBadge: 'Interaktive 3D-Präsentation · Bewegen Sie die Maus',
-        catalogTitle: 'Unser Sortiment',
-        catalogSub: 'Erlesene Qualität für Ihr Wohlbefinden.',
-        allBtn: 'Alle',
-        dryFruitBtn: 'Trockenfrüchte',
-        herbsBtn: 'Kräuter & Weihrauch',
-        footerText: '© 2024 HABIB Premium Market · Hamburg · Frankfurt · München',
-        cartTitle: 'Ihr Warenkorb',
-        totalLabel: 'Gesamt',
-        checkoutBtn: 'Zur Kasse',
-        emptyCart: 'Ihr Warenkorb ist leer.'
-      },
+    const ui = {
       fa: {
         dir: 'rtl',
-        heroKicker: 'محصولات طبیعی نفیس · کیفیت ممتاز',
-        heroTitle: 'سلامتی و تجمل، در کنار هم.',
-        heroDesc: 'با محصولات دست‌چین ما، تجربه‌ای بی‌نظیر از طعم‌های اصیل ایرانی و شرقی را احساس کنید. از خشکبار تا داروهای گیاهی خاص.',
-        heroCta: 'خرید کنید',
-        canvasBadge: 'نمایش سه‌بعدی تعاملی · موس را تکان دهید',
-        catalogTitle: 'محصولات ما',
-        catalogSub: 'کیفیت برتر برای سلامتی و آرامش شما.',
-        allBtn: 'همه',
-        dryFruitBtn: 'خشکبار',
-        herbsBtn: 'گیاهان و کندر',
-        footerText: '© ۲۰۲۴ بازار ممتاز حبیب · هامبورگ · فرانکفورت · مونیخ',
-        cartTitle: 'سبد خرید شما',
-        totalLabel: 'مجموع کل',
-        checkoutBtn: 'پرداخت نهایی',
-        emptyCart: 'سبد خرید شما خالی است.'
+        kicker: 'ادویه‌های طبیعی · هامبورگ · فرانکفورت · مونیخ',
+        heroTitle: 'فروشگاه مدرن HABIB MARKET با معرفی خواص، طبع و برندها',
+        heroDesc: 'روی هر ادویه بزنید تا هم خواص و طبع آن را ببینید و هم وارد بخش برندهای مختلف آن شوید و مستقیم به سبد خرید اضافه کنید.',
+        heroBrandCaption: 'هویت بصری HABIB MARKET',
+        spicesHeading: 'ادویه‌های منتخب',
+        backBtn: '← بازگشت به لیست ادویه‌ها',
+        propBtn: 'خواص و طبع',
+        brandsBtn: 'برندها و خرید',
+        addToCart: 'افزودن به سبد خرید',
+        cartLabel: 'سبد خرید',
+        cartModalTitle: 'سبد خرید شما',
+        emptyCart: 'سبد خرید خالی است.',
+        totalText: 'جمع کل',
+        lblBenefits: 'خواص',
+        lblNature: 'طبع',
+        lblUsage: 'روش مصرف',
+        themeDark: 'تم تیره',
+        themeLight: 'تم روشن',
+        footer: 'HABIB MARKET · نمونه نمایشی فروشگاه ادویه و محصولات طبیعی'
+      },
+      de: {
+        dir: 'ltr',
+        kicker: 'NATÜRLICHE GEWÜRZE · HAMBURG · FRANKFURT · MÜNCHEN',
+        heroTitle: 'HABIB MARKET mit Wirkung, Temperament und Markenauswahl',
+        heroDesc: 'Klicken Sie auf ein Gewürz für Wirkung & Eigenschaft oder öffnen Sie die Markenansicht, um direkt in den Warenkorb zu legen.',
+        heroBrandCaption: 'HABIB MARKET Markenidentität',
+        spicesHeading: 'Ausgewählte Gewürze',
+        backBtn: '← Zurück zu den Gewürzen',
+        propBtn: 'Wirkung & Art',
+        brandsBtn: 'Marken & Kauf',
+        addToCart: 'In den Warenkorb',
+        cartLabel: 'Warenkorb',
+        cartModalTitle: 'Ihr Warenkorb',
+        emptyCart: 'Ihr Warenkorb ist leer.',
+        totalText: 'Gesamt',
+        lblBenefits: 'Wirkung & Vorteile',
+        lblNature: 'Temperament / Art',
+        lblUsage: 'Verwendung',
+        themeDark: 'Dunkel',
+        themeLight: 'Hell',
+        footer: 'HABIB MARKET · Demo-Shop für Gewürze & Naturprodukte'
+      },
+      en: {
+        dir: 'ltr',
+        kicker: 'NATURAL SPICES · HAMBURG · FRANKFURT · MÜNCHEN',
+        heroTitle: 'HABIB MARKET with Benefits, Temperament & Brand Variants',
+        heroDesc: 'Click any spice to check its properties and nature, or open brand variants to add directly to the shopping cart.',
+        heroBrandCaption: 'HABIB MARKET Brand Identity',
+        spicesHeading: 'Featured Spices',
+        backBtn: '← Back to Spices',
+        propBtn: 'Properties',
+        brandsBtn: 'Brands & Buy',
+        addToCart: 'Add to Cart',
+        cartLabel: 'Cart',
+        cartModalTitle: 'Your Shopping Cart',
+        emptyCart: 'Your cart is empty.',
+        totalText: 'Total',
+        lblBenefits: 'Health Benefits',
+        lblNature: 'Temperament / Nature',
+        lblUsage: 'Suggested Use',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        footer: 'HABIB MARKET · Spice & Natural Storefront Prototype'
       }
     };
 
-    const products = [
+    const spices = [
       {
-        id: 1,
-        title: 'Persische Pistazien (Premium)',
-        temperament: 'Warm & Trocken',
-        category: 'dryFruit',
-        price: 19.90,
-        img: 'https://images.unsplash.com/photo-1615485066212-a4a700119287?q=80&w=400&auto=format&fit=crop', // Pistachios photo
-        de: { short: 'Geröstet & leicht gesalzen. Reich an Protein.', description: 'Die besten Pistazien aus dem Iran, perfekt geröstet. Unterstützt die Herzgesundheit.' },
-        fa: { short: 'برشته و کم‌نمک. سرشار از پروتئین و آهن.', description: 'بهترین پسته ایرانی، برشته شده با دقت. مفید برای قلب و خون‌سازی.' }
+        id: 'turmeric',
+        img: 'images/turmeric.jpg',
+        price: 3.40,
+        fa: {
+          name: 'زردچوبه',
+          temp: 'طبع: گرم و خشک',
+          short: 'ادویه اصیل و خوش‌رنگ برای غذاها و تقویت سلامت عمومی.',
+          benefits: 'دارای کورکومین طبیعی؛ مفید برای هضم غذا، سلامت مفاصل و تقویت بدن.',
+          nature: 'گرم و خشک — مناسب برای متعادل کردن سردی مزاج.',
+          usage: 'در خورشت‌ها، برنج، سوپ یا دمنوش‌های گرم استفاده شود.'
+        },
+        de: {
+          name: 'Kurkuma',
+          temp: 'Temperament: Warm & Trocken',
+          short: 'Aromatisches Gewürz mit kräftiger Farbe für Küche & Wohlbefinden.',
+          benefits: 'Enthält Curcumin und unterstützt Verdauung sowie allgemeine Vitalität.',
+          nature: 'Warm und trocken – ausgleichend bei kühler Konstitution.',
+          usage: 'Für Eintöpfe, Reisgerichte, Currys oder warme Getränke verwenden.'
+        },
+        en: {
+          name: 'Turmeric',
+          temp: 'Nature: Warm & Dry',
+          short: 'Vibrant culinary spice valued for everyday cooking and wellness.',
+          benefits: 'Rich in curcuminoids; supports digestion and overall vitality.',
+          nature: 'Warm and dry – helps balance cooler tendencies.',
+          usage: 'Use in stews, rice dishes, soups, or warm infusions.'
+        },
+        brands: [
+          { id: 'turmeric-std', img: 'images/turmeric.jpg', price: 3.40, fa: 'زردچوبه ممتاز HABIB (۲۰۰ گرم)', de: 'HABIB Kurkuma Premium (200g)', en: 'HABIB Premium Turmeric (200g)' }
+        ]
       },
       {
-        id: 2,
-        title: 'Kondor (Echter Weihrauch)',
-        temperament: 'Warm & Trocken',
-        category: 'herbs',
-        price: 14.50,
-        img: 'https://cdn2.picryl.com/photo/2019/09/19/resin-of-frankincense-is-often-burned-as-incense-af0437-1024.jpg', // Frankincense photo
-        de: { short: 'Zur Meditation, Entspannung und Raumluft.', description: 'Hochwertiges Harz für innere Ruhe und einen klaren Geist. Traditionell verwendet.' },
-        fa: { short: 'مناسب برای مدیتیشن، آرامش و خوشبویی محیط.', description: 'صمغ باکیفیت برای ایجاد آرامش درونی و تمرکز ذهن. استفاده شده در طب سنتی.' }
+        id: 'cinnamon',
+        img: 'images/cinnamon.jpg',
+        price: 3.80,
+        fa: {
+          name: 'دارچین',
+          temp: 'طبع: گرم و خشک',
+          short: 'خوش‌عطر و گرمابخش برای دمنوش، شیرینی و غذاها.',
+          benefits: 'ایجاد گرمای مطبوع، خوشبوکننده نوشیدنی و تقویت‌کننده حس نشاط.',
+          nature: 'گرم و خشک — مقوی و گرمابخش.',
+          usage: 'در چای، دمنوش، فرنی، کیک و خورشت‌های ایرانی مصرف شود.'
+        },
+        de: {
+          name: 'Zimt',
+          temp: 'Temperament: Warm & Trocken',
+          short: 'Wärmendes, aromatisch-würziges Gewürz für Tee, Gebäck & Speisen.',
+          benefits: 'Sorgt für ein angenehmes Wärmegefühl und rundet Getränke sowie Gerichte ab.',
+          nature: 'Warm und trocken – wärmend und belebend.',
+          usage: 'In Tee, Porridge, Gebäck oder herzhaften Gerichten einsetzen.'
+        },
+        en: {
+          name: 'Cinnamon',
+          temp: 'Nature: Warm & Dry',
+          short: 'Warm, aromatic spice for tea, desserts, and savory dishes.',
+          benefits: 'Adds gentle warmth and rich aroma to drinks and meals.',
+          nature: 'Warm and dry – warming and invigorating.',
+          usage: 'Add to tea, oatmeal, baked goods, or spiced stews.'
+        },
+        brands: [
+          { id: 'cinnamon-std', img: 'images/cinnamon.jpg', price: 3.80, fa: 'دارچین معطر HABIB (۱۵۰ گرم)', de: 'HABIB Zimt Aroma (150g)', en: 'HABIB Aromatic Cinnamon (150g)' }
+        ]
       },
       {
-        id: 3,
-        title: 'Bio-Mandeln (Roh)',
-        temperament: 'Ausgewogen',
-        category: 'dryFruit',
-        price: 12.90,
-        img: 'https://images.unsplash.com/photo-1579618984505-b564036f6115?q=80&w=400&auto=format&fit=crop', // Almonds photo
-        de: { short: 'Naturbelassen, ungeschält. Voller Vitamin E.', description: 'Perfekt als gesunder Snack, in Müslis oder zum selber Herstellen von Mandelmilch.' },
-        fa: { short: 'خام، با پوست. سرشار از ویتامین E و کلسیم.', description: 'میان‌وعده‌ای سالم، مناسب برای صبحانه یا تهیه شیر بادام خانگی.' }
+        id: 'black-pepper',
+        img: 'images/black-pepper.jpg',
+        price: 3.60,
+        fa: {
+          name: 'فلفل سیاه',
+          temp: 'طبع: گرم و خشک',
+          short: 'تند و معطر؛ همراه همیشگی انواع غذا و سوپ.',
+          benefits: 'تقویت‌کننده عطر و طعم غذا و کمک به هضم بهتر.',
+          nature: 'گرم و خشک — گرمابخش و محرک گوارش.',
+          usage: 'در پایان پخت یا روی غذا و سالاد اضافه شود.'
+        },
+        de: {
+          name: 'Schwarzer Pfeffer',
+          temp: 'Temperament: Warm & Trocken',
+          short: 'Kräftig-würziger Klassiker für Suppen, Fleisch & Gemüse.',
+          benefits: 'Verfeinert den Geschmack und unterstützt die Verdauung.',
+          nature: 'Warm und trocken – anregend und wärmend.',
+          usage: 'Frisch gemahlen oder am Ende des Garens zugeben.'
+        },
+        en: {
+          name: 'Black Pepper',
+          temp: 'Nature: Warm & Dry',
+          short: 'Bold, aromatic staple for everyday cooking and seasoning.',
+          benefits: 'Enhances flavor and supports digestive comfort.',
+          nature: 'Warm and dry – warming and stimulating.',
+          usage: 'Sprinkle over dishes, soups, or grilled foods before serving.'
+        },
+        brands: [
+          { id: 'pepper-std', img: 'images/black-pepper.jpg', price: 3.60, fa: 'فلفل سیاه آسیاب‌شده HABIB (۱۵۰ گرم)', de: 'HABIB Schwarzer Pfeffer (150g)', en: 'HABIB Ground Black Pepper (150g)' }
+        ]
       },
       {
-        id: 4,
-        title: 'Grüne Rosinen (Schattengetrocknet)',
-        temperament: 'Warm & Feucht',
-        category: 'dryFruit',
-        price: 8.90,
-        img: 'https://upload.wikimedia.org/wikipedia/commons/f/f5/Sultanas_-_green_raisins.jpg', // Green Raisins photo
-        de: { short: 'Süß, fruchtig und ohne Zuckerzusatz.', description: 'Schonend getrocknet, ein gesunder Ersatz für Süßigkeiten. Ideal zum Tee.' },
-        fa: { short: 'شیرین، خوش‌طعم و بدون شکر افزوده.', description: 'خشک شده به روش طبیعی، جایگزینی سالم برای قند. عالی در کنار چای.' }
+        id: 'garlic-powder',
+        img: 'images/garlic-powder.jpg',
+        price: 3.50,
+        fa: {
+          name: 'پودر سیر',
+          temp: 'طبع: گرم و خشک',
+          short: 'خوش‌عطر و کاربردی برای ماست، غذاهای گوشتی و فست‌فود.',
+          benefits: 'طعم‌دهنده سریع و خوش‌عطر بدون نیاز به پوست کندن سیر تازه.',
+          nature: 'گرم و خشک — گرمابخش و مقوی.',
+          usage: 'همراه با ماست و خیار، مرغ، کباب و سس‌ها مصرف شود.'
+        },
+        de: {
+          name: 'Knoblauchpulver',
+          temp: 'Temperament: Warm & Trocken',
+          short: 'Praktisch und aromatisch für Dips, Fleischgerichte & Pfannen.',
+          benefits: 'Schnelle Würze mit intensivem Knoblaucharoma ohne Schälen.',
+          nature: 'Warm und trocken – kräftigend.',
+          usage: 'In Joghurt-Dips, Marinaden, Suppen und Pfannengerichte einrühren.'
+        },
+        en: {
+          name: 'Garlic Powder',
+          temp: 'Nature: Warm & Dry',
+          short: 'Convenient, savory seasoning for dips, meats, and everyday meals.',
+          benefits: 'Delivers rich garlic flavor quickly without peeling fresh cloves.',
+          nature: 'Warm and dry – warming and hearty.',
+          usage: 'Mix into yogurt dips, marinades, roasted vegetables, or sauces.'
+        },
+        brands: [
+          {
+            id: 'garlic-mitara',
+            img: 'images/garlic-mitara.webp',
+            price: 3.90,
+            fa: 'پودر سیر برند MITARA',
+            de: 'Knoblauchpulver – Marke MITARA',
+            en: 'Garlic Powder – MITARA Brand'
+          },
+          {
+            id: 'garlic-sarmad',
+            img: 'images/garlic-sarmad.webp',
+            price: 4.20,
+            fa: 'پودر سیر برند Sarmad',
+            de: 'Knoblauchpulver – Marke Sarmad',
+            en: 'Garlic Powder – Sarmad Brand'
+          }
+        ]
       },
-       {
-        id: 5,
-        title: 'Maviz (Persische Rosinen)',
-        temperament: 'Warm & Feucht',
-        category: 'dryFruit',
-        price: 9.50,
-        img: 'https://images.unsplash.com/photo-1599621354576-4d9f41a7065e?q=80&w=400&auto=format&fit=crop', // Raisins photo
-        de: { short: 'Dunkel, kernarm & energiereich.', description: 'Traditioneller Genuss, reich an Eisen und Antioxidantien. Kräftigend.' },
-        fa: { short: 'تیره، کم‌هسته و پرانرژی.', description: 'لذیذ و سنتی، سرشار از آهن و آنتی‌اکسیدان. مقوی.' }
+      {
+        id: 'paprika-powder',
+        img: 'images/paprika-powder.jpg',
+        price: 3.30,
+        fa: {
+          name: 'پودر پاپریکا',
+          temp: 'طبع: گرم و خشک',
+          short: 'رنگ قرمز چشمگیر و طعم ملایم و خوشایند برای انواع غذا.',
+          benefits: 'ایجاد رنگ طبیعی زیبا و طعم شیرین/ملایم در خوراک‌ها و سس‌ها.',
+          nature: 'گرم و خشک — خوش‌طعم و نشاط‌بخش.',
+          usage: 'در مرغ، سیب‌زمینی، خوراک‌ها و سس‌ها استفاده شود.'
+        },
+        de: {
+          name: 'Paprikapulver',
+          temp: 'Temperament: Warm & Trocken',
+          short: 'Feine rote Farbe und mild-aromatischer Geschmack für viele Gerichte.',
+          benefits: 'Verleiht Speisen eine schöne Farbe und ausgewogene Würze.',
+          nature: 'Warm und trocken – aromatisch.',
+          usage: 'Für Geflügel, Kartoffeln, Gulasch, Reis und Saucen verwenden.'
+        },
+        en: {
+          name: 'Paprika Powder',
+          temp: 'Nature: Warm & Dry',
+          short: 'Rich red color and mild, pleasant aroma for dishes and marinades.',
+          benefits: 'Adds warm color and gentle savory depth to everyday recipes.',
+          nature: 'Warm and dry – flavorful and lively.',
+          usage: 'Season chicken, potatoes, stews, or roasted vegetables.'
+        },
+        brands: [
+          { id: 'paprika-std', img: 'images/paprika-powder.jpg', price: 3.30, fa: 'پودر پاپریکا ممتاز HABIB (۱۵۰ گرم)', de: 'HABIB Paprikapulver (150g)', en: 'HABIB Paprika Powder (150g)' }
+        ]
       }
     ];
 
-    // --- State ---
-    let currentLang = 'de';
-    let currentCategory = 'all';
+    let lang = 'fa';
+    let currentSpiceId = null;
     let cart = [];
-    let scene, camera, renderer, model; // Three.js state
 
-    // --- Logic ---
-
-    // Language Switching
-    function switchLanguage(lang) {
-      currentLang = lang;
-      const t = content[lang];
+    function setLang(newLang) {
+      lang = newLang;
+      const t = ui[lang];
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
 
-      // Update UI text
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-      document.getElementById('heroKicker').textContent = t.heroKicker;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.getElementById('kickerText').textContent = t.kicker;
       document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroDesc').textContent = t.heroDesc;
-      document.getElementById('heroCta').innerHTML = t.heroCta + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>';
-      document.getElementById('canvasBadge').textContent = t.canvasBadge;
-      document.getElementById('catalogTitle').textContent = t.catalogTitle;
-      document.getElementById('catalogSub').textContent = t.catalogSub;
-      document.getElementById('footerText').textContent = t.footerText;
-      document.getElementById('cartTitle').textContent = t.cartTitle;
-      document.getElementById('totalLabel').textContent = t.totalLabel;
-      document.getElementById('checkoutBtn').textContent = t.checkoutBtn;
+      document.getElementById('heroBrandCaption').textContent = t.heroBrandCaption;
+      document.getElementById('spicesHeading').textContent = t.spicesHeading;
+      document.getElementById('backBtn').textContent = t.backBtn;
+      document.getElementById('cartLabel').textContent = t.cartLabel;
+      document.getElementById('cartModalTitle').textContent = t.cartModalTitle;
+      document.getElementById('totalText').textContent = t.totalText;
+      document.getElementById('lblBenefits').textContent = t.lblBenefits;
+      document.getElementById('lblNature').textContent = t.lblNature;
+      document.getElementById('lblUsage').textContent = t.lblUsage;
+      document.getElementById('footerText').textContent = t.footer;
+      updateThemeBtnText();
 
-      renderFilterButtons();
-      renderProducts();
-      updateCartModal();
+      renderSpices();
+      if (currentSpiceId) renderBrands(currentSpiceId);
+      renderCart();
     }
 
-    // Filter Buttons
-    function renderFilterButtons() {
-      const t = content[currentLang];
-      const filterContainer = document.getElementById('categoryFilter');
-      const categories = [
-        { id: 'all', label: t.allBtn },
-        { id: 'dryFruit', label: t.dryFruitBtn },
-        { id: 'herbs', label: t.herbsBtn }
-      ];
-
-      filterContainer.innerHTML = categories.map(cat => `
-        <button class="filter-btn ${currentCategory === cat.id ? 'active' : ''}" onclick="setCategory('${cat.id}')">
-          ${cat.label}
-        </button>
-      `).join('');
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isLight = html.getAttribute('data-theme') === 'light';
+      html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+      updateThemeBtnText();
     }
 
-    function setCategory(catId) {
-      currentCategory = catId;
-      renderFilterButtons();
-      renderProducts();
+    function updateThemeBtnText() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      document.getElementById('themeBtn').textContent = isLight ? ui[lang].themeDark : ui[lang].themeLight;
     }
 
-    // Product Rendering
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const filteredProducts = currentCategory === 'all' ? products : products.filter(p => p.category === currentCategory);
-
-      grid.innerHTML = filteredProducts.map(p => {
-        const info = p[currentLang];
+    function renderSpices() {
+      const t = ui[lang];
+      const grid = document.getElementById('spicesGrid');
+      grid.innerHTML = spices.map(s => {
+        const info = s[lang];
         return `
-          <article class="product-card">
-            <span class="temperament-tag">${p.temperament}</span>
-            <div class="product-image-wrap">
-              <img src="${p.img}" alt="${p.title}" class="product-image">
+          <article class="card">
+            <div>
+              <img src="${s.img}" alt="${info.name}" class="card-img" />
+              <div style="margin-top: 10px;">
+                <span class="temperament">${info.temp}</span>
+                <h3 class="card-title">${info.name}</h3>
+                <p class="card-desc">${info.short}</p>
+              </div>
             </div>
-            <h3 class="product-title">${p.title}</h3>
-            <p class="product-short">${info.short}</p>
-            <div class="card-footer">
-              <span class="product-price">${p.price.toFixed(2)} €</span>
-              <button class="btn-add-cart" onclick="addToCart(${p.id})">In den Korb</button>
+            <div>
+              <div class="price-row">
+                <span>${s.price.toFixed(2)} €</span>
+              </div>
+              <div class="btn-row" style="margin-top: 10px;">
+                <button class="btn-prop" onclick="openProps('${s.id}')">${t.propBtn}</button>
+                <button class="btn-brands" onclick="openBrands('${s.id}')">${t.brandsBtn}</button>
+              </div>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    // Shopping Cart Logic
-    function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
-      const existingItem = cart.find(item => item.product.id === productId);
+    function openProps(spiceId) {
+      const s = spices.find(item => item.id === spiceId);
+      if (!s) return;
+      const info = s[lang];
+      document.getElementById('mTemp').textContent = info.temp;
+      document.getElementById('mTitle').textContent = info.name;
+      document.getElementById('mPrice').textContent = s.price.toFixed(2) + ' €';
+      document.getElementById('mBenefits').textContent = info.benefits;
+      document.getElementById('mNature').textContent = info.nature;
+      document.getElementById('mUsage').textContent = info.usage;
+      document.getElementById('propsModal').classList.add('open');
+    }
 
-      if (existingItem) {
-        existingItem.quantity++;
+    function openBrands(spiceId) {
+      currentSpiceId = spiceId;
+      document.getElementById('spicesView').style.display = 'none';
+      document.getElementById('brandsView').style.display = 'block';
+      renderBrands(spiceId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSpicesView() {
+      currentSpiceId = null;
+      document.getElementById('brandsView').style.display = 'none';
+      document.getElementById('spicesView').style.display = 'block';
+    }
+
+    function renderBrands(spiceId) {
+      const s = spices.find(item => item.id === spiceId);
+      if (!s) return;
+      const t = ui[lang];
+      document.getElementById('brandsHeading').textContent = `${s[lang].name} — ${t.brandsBtn}`;
+      const grid = document.getElementById('brandsGrid');
+
+      grid.innerHTML = s.brands.map(b => `
+        <article class="card">
+          <div>
+            <img src="${b.img}" alt="${b[lang]}" class="card-img" />
+            <h3 class="card-title" style="margin-top: 10px;">${b[lang]}</h3>
+          </div>
+          <div>
+            <div class="price-row">
+              <span>${b.price.toFixed(2)} €</span>
+            </div>
+            <button class="btn-add" style="margin-top: 10px;" onclick="addToCart('${b.id}', '${b.img}', ${b.price}, '${b.fa.replace(/'/g, "\\'")}', '${b.de.replace(/'/g, "\\'")}', '${b.en.replace(/'/g, "\\'")}')">
+              ${t.addToCart}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id, img, price, faName, deName, enName) {
+      const found = cart.find(item => item.id === id);
+      if (found) {
+        found.qty += 1;
       } else {
-        cart.push({ product, quantity: 1 });
+        cart.push({ id, img, price, names: { fa: faName, de: deName, en: enName }, qty: 1 });
       }
-      updateCartModal();
+      renderCart();
     }
 
-    function updateCartQty(productId, change) {
-        const cartItem = cart.find(item => item.product.id === productId);
-        if(cartItem) {
-            cartItem.quantity += change;
-            if(cartItem.quantity <= 0) {
-                cart = cart.filter(item => item.product.id !== productId);
-            }
-            updateCartModal();
-        }
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
     }
 
-    function updateCartModal() {
-      const t = content[currentLang];
-      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-      const cartCountEl = document.getElementById('cartCount');
-      cartCountEl.textContent = count;
-      cartCountEl.style.display = count > 0 ? 'flex' : 'none';
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').textContent = totalQty;
 
-      const cartItemsContainer = document.getElementById('cartItemsContainer');
-      const totalAmountEl = document.getElementById('cartTotalAmount');
-
+      const list = document.getElementById('cartItemsList');
       if (cart.length === 0) {
-        cartItemsContainer.innerHTML = `<p style="color: var(--text-muted); text-align: center;">${t.emptyCart}</p>`;
-        totalAmountEl.textContent = '0,00 €';
+        list.innerHTML = `<p style="color: var(--muted); padding: 14px 0;">${ui[lang].emptyCart}</p>`;
+        document.getElementById('cartTotal').textContent = '0.00 €';
         return;
       }
 
-      cartItemsContainer.innerHTML = cart.map(item => `
+      list.innerHTML = cart.map(item => `
         <div class="cart-item">
-          <img src="${item.product.img}" alt="${item.product.title}" class="cart-item-img">
-          <div class="cart-item-details">
-            <div class="cart-item-title">${item.product.title}</div>
-            <div class="cart-item-price">${item.product.price.toFixed(2)} €</div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="${item.img}" alt="${item.names[lang]}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 10px;" />
+            <div>
+              <div style="font-weight: 700; font-size: 0.92rem;">${item.names[lang]}</div>
+              <div style="color: var(--gold); font-size: 0.85rem;">${(item.price * item.qty).toFixed(2)} €</div>
+            </div>
           </div>
-          <div class="cart-item-qty">
-            <button class="qty-btn" onclick="updateCartQty(${item.product.id}, -1)">-</button>
-            <span>${item.quantity}</span>
-            <button class="qty-btn" onclick="updateCartQty(${item.product.id}, 1)">+</button>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
           </div>
         </div>
       `).join('');
 
-      const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-      totalAmountEl.textContent = total.toFixed(2) + ' €';
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cartTotal').textContent = total.toFixed(2) + ' €';
     }
 
     function openCart() {
-        document.getElementById('cartModalOverlay').classList.add('open');
+      document.getElementById('cartModal').classList.add('open');
     }
 
-    function closeCart() {
-        document.getElementById('cartModalOverlay').classList.remove('open');
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
     }
 
-    function closeModalOnOverlay(e) {
-        if(e.target.id === 'cartModalOverlay') closeCart();
+    function closeOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
     }
 
-    // Scroll to Catalog
-    function scrollToCatalog() {
-      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // --- Three.js Interactive Scene ---
-    let mouseX = 0, mouseY = 0;
-    let targetX = 0, targetY = 0;
-    let windowHalfX = window.innerWidth / 2;
-    let windowHalfY = window.innerHeight / 2;
-
-    function init3D() {
-      const canvas = document.getElementById('threeCanvas');
-      const container = canvas.parentElement;
-
-      // Scene
-      scene = new THREE.Scene();
-
-      // Camera
-      camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
-      camera.position.z = 6;
-
-      // Renderer
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(window.devicePixelRatio);
-
-      // Lighting
-      const ambientLight = new THREE.AmbientLight(0xfff4e0, 0.4);
-      scene.add(ambientLight);
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
-      keyLight.position.set(5, 3, 7);
-      scene.add(keyLight);
-
-      const backLight = new THREE.PointLight(0xD49B42, 2, 15);
-      backLight.position.set(-3, -2, -5);
-      scene.add(backLight);
-      
-      const greenLight = new THREE.PointLight(0x88B04B, 1.5, 10);
-      greenLight.position.set(2, 4, 2);
-      scene.add(greenLight);
-
-      // Interactive Object (A stylized "H" shape as a rotating ring/vessel)
-      const group = new THREE.Group();
-      scene.add(group);
-
-      // Create the geometry for the vessel/H
-      // Part 1: Main Ring
-      const ringGeo = new THREE.TorusGeometry(1.8, 0.15, 16, 100);
-      const mat = new THREE.MeshStandardMaterial({ 
-        color: 0xD49B42, // Gold
-        roughness: 0.2,
-        metalness: 0.9,
-        envMapIntensity: 1
-      });
-      const ringMain = new THREE.Mesh(ringGeo, mat);
-      group.add(ringMain);
-
-      // Part 2: Horizontal bar of the "H" (also acts as a bridge)
-      const barGeo = new THREE.BoxGeometry(3.8, 0.4, 0.5);
-      const bar = new THREE.Mesh(barGeo, mat);
-      group.add(bar);
-
-      // Part 3: Little sphere on top for health/premium feel
-      const sphereGeo = new THREE.SphereGeometry(0.3, 32, 32);
-      const sphereMat = new THREE.MeshStandardMaterial({
-          color: 0x88B04B, // Green
-          roughness: 0.1,
-          metalness: 0.8
-      });
-      const sphere = new THREE.Mesh(sphereGeo, sphereMat);
-      sphere.position.y = 2.3;
-      group.add(sphere);
-
-      model = group;
-
-      window.addEventListener('resize', onWindowResize);
-      document.addEventListener('mousemove', onDocumentMouseMove);
-    }
-
-    function onWindowResize() {
-      windowHalfX = window.innerWidth / 2;
-      windowHalfY = window.innerHeight / 2;
-      const container = document.getElementById('threeCanvas').parentElement;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    }
-
-    function onDocumentMouseMove(event) {
-        targetX = (event.clientX - windowHalfX) / 100;
-        targetY = (event.clientY - windowHalfY) / 100;
-    }
-
-    function animate3D() {
-      requestAnimationFrame(animate3D);
-      
-      if (model) {
-        // Auto rotation
-        model.rotation.y += 0.005;
-        model.rotation.x += 0.002;
-
-        // Mouse interaction damping
-        mouseX += (targetX - mouseX) * 0.05;
-        mouseY += (targetY - mouseY) * 0.05;
-
-        model.rotation.y += mouseX * 0.02;
-        model.rotation.x += -mouseY * 0.02;
-      }
-
-      if (renderer && scene && camera) {
-        renderer.render(scene, camera);
-      }
-    }
-
-    // --- Initialization ---
-    window.addEventListener('DOMContentLoaded', () => {
-      switchLanguage('de'); // Default language
-      init3D();
-      animate3D();
-    });
-
+    setLang('fa');
   </script>
 </body>
 </html>
